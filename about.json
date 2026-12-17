@@ -1,0 +1,31 @@
+{
+  "heading": "Hi, I\u2019m Lucas.",
+  "paragraphs": [
+    "I build software and live in Montpellier, France. I like music, burgers, sushi and Van Gogh.",
+    "My newsletters were piling up, and I couldn't find the time to read them all. So I built Inbox Riot as an alternative to working through my inbox one email at a time. An AI workflow labels my emails and turns them into illustrated editions."
+  ],
+  "portrait": {
+    "src": "assets/about/editor-portrait.jpg",
+    "alt": "A scribbled portrait of Lucas in sunglasses under a yellow sun.",
+    "width": 1278,
+    "height": 1231
+  },
+  "links": [
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/lucassbonafe/"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/lucassbonafe/"
+    },
+    {
+      "label": "Medium",
+      "href": "https://medium.com/@lucassbonafe"
+    }
+  ],
+  "collection": {
+    "stage": "about-stage.json",
+    "label": "A few things on my wall"
+  }
+}

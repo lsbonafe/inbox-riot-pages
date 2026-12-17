@@ -1,0 +1,565 @@
+/* computer: active composition only. */
+
+#screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.computer-desktop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 320px;
+  transform-origin: 0 0;
+  overflow: clip;
+  pointer-events: auto;
+  background: #bcc8bd;
+  color: #263532;
+  font:
+    13px/1.4 "Courier New",
+    monospace;
+  color-scheme: light;
+  border: 1px solid #354a43;
+}
+.computer-desktop button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.computer-desktop button:focus-visible {
+  outline: 2px solid #296d7a;
+  outline-offset: -3px;
+}
+.computer-titlebar {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 13px;
+  background: #405a56;
+  color: #faf9ef;
+  font-weight: bold;
+}
+.computer-button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 34px;
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  flex: none;
+}
+.computer-button svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.computer-button:hover {
+  background: #ffffff36;
+}
+.computer-button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.computer-content {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 40px;
+  bottom: 52px;
+  background: #f5f2e7;
+  border: 1px solid #718279;
+  overflow: clip;
+}
+.computer-app {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+.computer-app[hidden],
+.computer-desktop [hidden] {
+  display: none !important;
+}
+.computer-file {
+  padding: 6px 12px;
+  border-bottom: 1px solid #d3d6c9;
+  font-size: 11px;
+  color: #5a6b61;
+}
+.computer-editor-body {
+  height: 167px;
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.computer-text {
+  display: inline;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    15px/1.6 "Courier New",
+    monospace;
+}
+.computer-caret {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  margin-left: 2px;
+  background: #51756a;
+  vertical-align: -3px;
+}
+.computer-status {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 4px 12px;
+  background: #e3e6d8;
+  font-size: 10px;
+}
+.computer-dock {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  padding: 1px 6px;
+  border: 1px solid #8c9e91;
+  border-radius: 8px;
+  background: #e6ebdf;
+  box-shadow: 0 2px 4px #22352d30;
+}
+.computer-dock button {
+  width: 47px;
+  height: 40px;
+  border-radius: 5px;
+  padding: 8px 11px;
+  position: relative;
+}
+.computer-dock button[aria-pressed="true"] {
+  background: #c8d6cb;
+}
+.computer-dock button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #2d554b;
+}
+.computer-browser-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 34px;
+  border-bottom: 1px solid #d1d6ca;
+}
+.computer-count {
+  font-size: 11px;
+}
+.computer-image {
+  display: block;
+  width: calc(100% - 16px);
+  height: 139px;
+  margin: 3px 8px 0;
+  object-fit: cover;
+}
+.computer-caption {
+  margin: 5px 9px;
+  font:
+    12px/1.25 Georgia,
+    serif;
+}
+.computer-excerpt {
+  padding: 12px;
+  margin: 0;
+  font:
+    14px/1.5 Georgia,
+    serif;
+  max-height: 139px;
+  overflow: auto;
+}
+.computer-paint-tools {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 8px;
+}
+.computer-swatch {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #f5f2e7;
+  border-radius: 50%;
+  padding: 0;
+}
+.computer-swatch[aria-pressed="true"] {
+  outline: 1px solid #52685e;
+}
+.computer-paint-tools .computer-button {
+  margin-left: auto;
+}
+.computer-paint-canvas {
+  position: absolute;
+  top: 35px;
+  left: 7px;
+  width: 330px;
+  height: 175px;
+  background: #fffcf3;
+  touch-action: none;
+  cursor: crosshair;
+}
+.computer-hint {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  font-size: 9px;
+  color: #617366;
+  pointer-events: none;
+}
+.computer-camera {
+  display: block;
+  width: 100%;
+  height: calc(100% - 22px);
+  object-fit: cover;
+  transform: scaleX(-1);
+  background: #1f2a27;
+}
+.computer-camera-message {
+  margin: 33px 22px 10px;
+  font-size: 14px;
+  text-align: center;
+}
+.computer-camera-retry {
+  display: block;
+  margin: 12px auto;
+  padding: 6px 12px;
+  border: 1px solid #8c9c8e;
+  border-radius: 3px;
+  background: #e2e7d9;
+}
+.computer-dialog {
+  position: fixed;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  overflow: clip;
+  border: 1px solid #52645d;
+  border-radius: 4px;
+  box-shadow: 0 15px 80px #15211e50;
+}
+.computer-dialog::backdrop {
+  background: #e8ece3a8;
+  backdrop-filter: blur(3px);
+}
+#screen .computer-titlebar {
+  height: 44px;
+  padding-left: 12px;
+  font-size: 28px;
+}
+#screen .computer-titlebar .computer-button {
+  display: none;
+}
+#screen .computer-button svg {
+  stroke-width: 3;
+}
+#screen .computer-content {
+  top: 48px;
+  bottom: 76px;
+  left: 4px;
+  right: 4px;
+  border: 0;
+}
+#screen .computer-file,
+#screen .computer-status,
+#screen .computer-hint,
+#screen .computer-caption,
+#screen .computer-count {
+  display: none;
+}
+#screen .computer-editor-body {
+  height: 100%;
+  padding: 9px 12px;
+  scrollbar-width: none;
+}
+#screen .computer-text {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #253b32;
+}
+#screen .computer-caret {
+  width: 15px;
+  height: 29px;
+  background: #253b32;
+}
+#screen .computer-dock {
+  width: 100%;
+  bottom: 0;
+  height: 72px;
+  justify-content: space-evenly;
+  gap: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 0;
+  background: #d7e2d3;
+  box-shadow: none;
+}
+#screen .computer-dock button {
+  width: 76px;
+  height: 66px;
+  padding: 9px;
+  border-radius: 6px;
+  color: #203d32;
+}
+#screen .computer-dock button[aria-pressed="true"] {
+  background: #a4bba6;
+}
+#screen .computer-dock button[aria-pressed="true"]::after {
+  width: 15px;
+  height: 4px;
+  bottom: 1px;
+  border-radius: 0;
+}
+#screen .computer-browser-tools {
+  height: 42px;
+  border: 0;
+}
+#screen .computer-browser-tools .computer-button {
+  height: 42px;
+  width: 56px;
+  padding: 4px;
+}
+#screen .computer-image {
+  margin: 0;
+  width: 100%;
+  height: calc(100% - 42px);
+}
+#screen .computer-excerpt {
+  font-size: 28px;
+  line-height: 1.3;
+  max-height: calc(100% - 42px);
+}
+#screen .computer-paint-tools {
+  height: 42px;
+  gap: 12px;
+}
+#screen .computer-swatch {
+  width: 30px;
+  height: 30px;
+}
+#screen .computer-paint-canvas {
+  top: 44px;
+  height: 145px;
+}
+#screen .computer-camera {
+  height: 100%;
+}
+#screen .computer-camera-message {
+  margin: 10px 12px;
+  max-height: 116px;
+  overflow-y: auto;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: bold;
+}
+#screen .computer-camera-retry {
+  margin: 5px auto;
+  padding: 5px 10px;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.computer-icon-solid {
+  display: none;
+  fill: currentColor;
+  stroke: none;
+}
+#screen .computer-icon-outline {
+  display: none;
+}
+#screen .computer-icon-solid {
+  display: block;
+}
+.computer-entry {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--control);
+  cursor: pointer;
+}
+.computer-entry svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.computer-entry:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.computer-entry:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+#screen .computer-desktop {
+  pointer-events: none;
+}
+#screen .computer-desktop[data-curved-glass] {
+  clip-path: var(--glass-aperture);
+  border: 0;
+}
+#screen [data-curved-glass] .computer-titlebar {
+  padding-left: 92px;
+  padding-top: 7px;
+}
+#screen [data-curved-glass] .computer-content {
+  left: 44px;
+  right: 15px;
+}
+#screen [data-curved-glass] .computer-dock {
+  left: 54px;
+  right: 14px;
+  width: auto;
+  height: 64px;
+  padding-bottom: 8px;
+  transform: none;
+}
+#screen [data-curved-glass] .computer-dock button {
+  width: 66px;
+  height: 55px;
+}
+#screen .computer-desktop[data-curved-glass]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, #f1eed12b, transparent 60%);
+  box-shadow: inset 0 0 20px 4px #1d302746;
+}
+.computer-dialog .computer-dock button {
+  min-width: 52px;
+  min-height: var(--topic-height, 52px);
+}
+.computer-dialog .computer-button {
+  min-width: 52px;
+  min-height: 48px;
+}
+.computer-dialog .computer-swatch {
+  flex: none;
+}
+.computer-dialog .computer-paint-tools {
+  padding-inline: 4px;
+  gap: 3px;
+}
+.computer-dialog .computer-image {
+  height: 110px;
+}
+.computer-dialog .computer-button,
+.computer-dialog .computer-dock button {
+  min-width: 56px;
+  min-height: 56px;
+}
+.computer-dialog .computer-titlebar {
+  height: 56px;
+}
+.computer-dialog .computer-content {
+  top: 60px;
+  bottom: 70px;
+}
+.computer-dialog .computer-browser-tools,
+.computer-dialog .computer-paint-tools {
+  height: 56px;
+}
+.computer-dialog .computer-swatch {
+  width: 56px;
+  height: 56px;
+}
+.computer-dialog .computer-paint-canvas {
+  top: 58px;
+  height: 112px;
+}
+.computer-dialog .computer-camera-retry {
+  min-height: 56px;
+}
+#screen[data-powered="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.power-surface {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.power-surface > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.power-surface[hidden] {
+  display: none;
+}
+.power-surface .power-outlet,
+.power-surface .power-grip {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 12;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.power-grip {
+  cursor: grab;
+}
+.power-grip[data-dragging="true"] {
+  cursor: grabbing;
+}
+.power-surface[data-keyboard-focus] .power-outlet:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: var(--socket-center-x, 50%);
+  top: var(--socket-center-y, 50%);
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.power-surface[data-keyboard-focus] .power-grip:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 0;
+  border-radius: 4px;
+}
+.power-outlet[hidden],
+.power-grip[hidden] {
+  display: none;
+}

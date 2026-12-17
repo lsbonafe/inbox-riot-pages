@@ -1,0 +1,735 @@
+/* room: active composition only. */
+
+.scene {
+  position: fixed;
+  left: var(--gutter);
+  bottom: max(var(--scene-bottom), env(safe-area-inset-bottom));
+  width: var(--scene-width);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 2;
+}
+.artwork {
+  width: min(100%, var(--art-budget, 640px), var(--artwork-max, 640px));
+  aspect-ratio: 1;
+  position: relative;
+  flex: none;
+}
+#typist {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 720px) {
+  .scene {
+    padding-top: 12px;
+  }
+
+  .artwork {
+    width: min(
+      100%,
+      var(--art-budget, 280px),
+      var(--mobile-artwork-height, 32svh),
+      var(--mobile-artwork-max, 280px)
+    );
+  }
+}
+.reading-flow .scene {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  margin: calc(var(--masthead-height) + 24px) var(--gutter) 32px;
+}
+.reading-flow .scene::before {
+  display: none;
+}
+@media (max-width: 720px) {
+  body[data-view="reader"] .scene,
+  body[data-view="about"] .scene,
+  body[data-view="missing"] .scene,
+  body[data-view="loading"] .scene {
+    display: none;
+  }
+}
+body[data-view="about"] .scene,
+body[data-view="about"] .audio-controls {
+  display: none;
+}
+body[data-view="loading"] .scene {
+  visibility: hidden;
+}
+.artwork {
+  isolation: isolate;
+}
+.floor-reflection {
+  position: absolute;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.chair-paper-photo {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+}
+.outlet-photo {
+  position: absolute;
+  z-index: -1;
+  mask-image: radial-gradient(
+    ellipse 48% 49% at 51.25% 56%,
+    #000 34%,
+    #000b 59%,
+    transparent 98%
+  );
+  pointer-events: none;
+}
+#puppet-threads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: #08090a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#room-light {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+/* On phones the room belongs to the compact stage, above the scrolling page. */
+@media (max-width: 720px), (max-height: 480px) {
+  #room-light[data-finish="true"] {
+    z-index: 5;
+    clip-path: inset(
+      64px 0 max(0px, calc(100% - 64px - clamp(140px, 25svh, 210px))) 0
+    );
+  }
+  body[data-experience="theatre"][data-view="browse"]:has(
+      #room-light[data-finish="true"]:not([hidden])
+    )
+    #mobile-stage {
+    background: transparent;
+    z-index: 6;
+  }
+}
+@media (max-height: 480px) {
+  #room-light[data-finish="true"] {
+    clip-path: inset(64px 0 max(0px, calc(100% - 176px)) 0);
+  }
+}
+#typist[data-scene="fallback"] {
+  background: #fff;
+}
+
+@media (max-width: 720px) {
+  #puppet-threads {
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, #000 28px);
+  }
+}
+.wall-collection {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+}
+.wall-frame {
+  position: absolute;
+}
+.wall-frame svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: #414940;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wall-note {
+  position: absolute;
+}
+body:not([data-view="browse"]):not([data-view="reader"]) .wall-collection {
+  display: none;
+}
+@media (max-height: 700px) and (min-width: 721px) {
+  .wall-collection {
+    top: 110px;
+    transform: scale(0.7);
+    transform-origin: top left;
+  }
+}
+@media (max-width: 720px) {
+  .wall-collection {
+    display: none;
+  }
+  .scene {
+    width: 132px;
+    left: 0;
+    bottom: 24px;
+    padding-top: 0;
+  }
+  .artwork {
+    width: 132px;
+  }
+}
+@media (max-width: 720px) and (max-height: 650px) {
+  .scene {
+    top: 76px;
+    bottom: auto;
+    left: 0;
+    width: 88px;
+  }
+  .artwork {
+    width: 88px;
+  }
+}
+@media (min-width: 721px) and (max-height: 480px) {
+  .wall-collection {
+    display: none;
+  }
+  .scene {
+    bottom: 12px;
+  }
+}
+.wall-collection {
+  left: var(--gutter);
+  top: 108px;
+  width: min(43vw, 610px);
+  height: 340px;
+}
+.wall-frame {
+  padding: 9px;
+  background: #e2dfd4;
+  border: 4px solid #3b3a34;
+  outline: 1px solid #8d8776;
+  outline-offset: 2px;
+  box-shadow:
+    2px 3px 0 #777164,
+    5px 7px 5px #29251c1c,
+    9px 12px 17px #29251c12,
+    inset 2px 2px 3px #0003;
+}
+.wall-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #fff3;
+  box-shadow: inset 1px 2px 3px #0002;
+  pointer-events: none;
+}
+.wall-frame img {
+  display: block;
+  width: 100%;
+}
+.bedroom-frame {
+  left: 31%;
+  top: 0;
+  width: 40%;
+  transform: rotate(2deg);
+  border-color: #5b5140;
+  padding: 6px;
+}
+.plaster-fissure {
+  position: absolute;
+  left: 79%;
+  top: -61px;
+  width: 25%;
+  height: 387px;
+  object-fit: fill;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: sepia(0.22) drop-shadow(0.8px 1px 1px #795c4238);
+}
+[data-opening-study="front-matter"] .plaster-fissure {
+  transform: scaleX(-1);
+}
+@media (min-width: 721px) and (min-height: 481px) {
+  [data-opening-study="front-matter"] .plaster-fissure {
+    left: -4%;
+  }
+}
+
+@media (min-width: 1051px) and (min-height: 761px) {
+  .plaster-fissure {
+    height: 412px;
+  }
+}
+.wall-note {
+  left: 46%;
+  top: 238px;
+  width: 58px;
+  height: auto;
+  filter: drop-shadow(1px 2px 1px #28221820);
+  transform: rotate(6deg);
+}
+.wall-collage {
+  position: absolute;
+  left: 59%;
+  top: 252px;
+  width: 17%;
+  transform: rotate(-7deg);
+  filter: drop-shadow(1px 2px 1px #29251c18);
+}
+:root[data-room-details="false"] .wall-collection {
+  display: none;
+}
+@media (max-height: 760px) and (min-width: 721px) {
+  .wall-collection {
+    top: 100px;
+    height: 240px;
+    transform: none;
+  }
+  .bedroom-frame {
+    width: 35%;
+  }
+  .wall-note {
+    top: 166px;
+  }
+  .wall-collage {
+    top: 200px;
+    width: 17%;
+  }
+  .plaster-fissure {
+    height: 310px;
+  }
+}
+@media (max-width: 1050px) and (min-width: 721px) {
+  .wall-collection {
+    top: 116px;
+  }
+  .wall-note {
+    left: 39%;
+    top: 190px;
+  }
+  .wall-collage {
+    left: 59%;
+    top: 182px;
+  }
+  .plaster-fissure {
+    top: -30px;
+    height: 310px;
+  }
+}
+@media (max-width: 720px), (max-height: 480px) {
+  .wall-collection {
+    display: none;
+  }
+}
+
+.wall-landscape {
+  position: absolute;
+  left: 73%;
+  top: 150px;
+  width: 13%;
+  height: auto;
+  padding: 3px 3px 7px;
+  background: #e9e5da;
+  transform: rotate(3deg);
+  box-shadow:
+    1px 2px 1px #28251e30,
+    2px 4px 5px #28251e18;
+}
+.wall-landscape img {
+  display: block;
+  width: 100%;
+}
+.wall-landscape::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: 33%;
+  width: 36%;
+  height: 15px;
+  transform: rotate(-9deg);
+  background:
+    repeating-linear-gradient(94deg, #8b744b0a 0 1px, transparent 1px 3px),
+    linear-gradient(174deg, #d4c393b8, #b9a26eb3 45%, #d5c79fa8);
+  clip-path: polygon(
+    3% 0,
+    97% 2%,
+    95% 20%,
+    100% 32%,
+    96% 48%,
+    99% 67%,
+    94% 81%,
+    98% 100%,
+    1% 96%,
+    4% 77%,
+    0 60%,
+    4% 43%,
+    1% 23%
+  );
+  box-shadow:
+    inset 0 1px 1px #fff5,
+    inset 0 -1px 1px #76613c33;
+}
+@media (max-height: 760px) and (min-width: 721px) {
+  .wall-landscape {
+    top: 95px;
+  }
+}
+@media (max-width: 1050px) and (min-width: 721px) {
+  .wall-landscape {
+    top: 115px;
+    width: 14%;
+  }
+}
+@media (max-width: 720px), (max-height: 480px) {
+  .encounter-art .scene {
+    position: relative;
+    inset: auto;
+    width: 108px;
+    margin: 0;
+    padding: 0;
+  }
+  .encounter-art .artwork {
+    width: 108px;
+  }
+}
+body[data-experience="theatre"] .wall-collection {
+  overflow: visible;
+}
+.stage-cords {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.stage-cords line {
+  stroke: #615c50;
+  stroke-width: 0.75;
+  opacity: 0.48;
+}
+.stage-prop {
+  position: absolute;
+  margin: 0;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.stage-prop-body {
+  transform-origin: 50% 0;
+}
+.stage-prop img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stage-prop[data-material="frame"] {
+  padding: 7px;
+  background: #e2dfd4;
+  border: 4px solid #5b5140;
+  outline: 1px solid #8d8776;
+  outline-offset: 2px;
+  box-shadow:
+    2px 3px 0 #777164,
+    5px 7px 5px #29251c1c,
+    9px 12px 17px #29251c12,
+    inset 2px 2px 3px #0003;
+}
+.stage-prop[data-material="print"] .stage-prop-body {
+  padding: 5px 5px 12px;
+  background: #e9e5da;
+  box-shadow: 2px 4px 5px #28251e25;
+}
+.stage-prop[data-material="print"]::before,
+.stage-prop[data-material="note"]::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  background: #534c3c;
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 1px 2px 1px #0003;
+}
+.stage-prop[data-material="note"] {
+  filter: drop-shadow(1px 3px 2px #28221825);
+}
+.stage-prop[data-prop="collage"] .stage-prop-body {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-experience="theatre"] .plaster-fissure {
+  z-index: -1;
+}
+@media (max-width: 720px), (max-height: 480px) {
+  body[data-experience="theatre"] #mobile-stage .scene {
+    position: absolute;
+    left: max(0px, calc(50% - 190px));
+    bottom: -4px;
+    top: auto;
+    width: clamp(145px, 24svh, 195px);
+    margin: 0;
+    padding: 0;
+  }
+  body[data-experience="theatre"] #mobile-stage .artwork {
+    width: 100%;
+  }
+  body[data-experience="theatre"] #mobile-stage .wall-collection {
+    display: block;
+    position: absolute;
+    left: calc(50% - 100px);
+    top: 12px;
+    width: min(240px, 65vw);
+    height: 120px;
+    transform: none;
+  }
+  body[data-experience="theatre"]
+    .stage-prop[data-material="frame"]:not([data-format="flush"]) {
+    border-width: 2px;
+    padding: 3px;
+  }
+  body[data-experience="theatre"]
+    .stage-prop[data-material="print"]
+    .stage-prop-body {
+    padding: 3px 3px 6px;
+  }
+  body[data-experience="theatre"] .plaster-fissure {
+    height: 150px;
+    top: -20px;
+  }
+}
+@media (max-height: 480px) {
+  body[data-experience="theatre"] #mobile-stage .scene {
+    width: 120px;
+  }
+  body[data-experience="theatre"] #mobile-stage .wall-collection {
+    width: 190px;
+    height: 100px;
+    top: 3px;
+  }
+}
+/* A short, narrow stage needs a separate left corridor for both typing poses. */
+@media (max-width: 360px) and (max-height: 700px) {
+  body[data-experience="theatre"] #mobile-stage .scene {
+    left: -12px;
+    width: 112px;
+  }
+}
+@media (max-width: 720px), (max-height: 480px) {
+  body[data-experience="theatre"] #mobile-stage .wall-collection {
+    width: min(220px, 60vw);
+    height: 100px;
+    top: 8px;
+  }
+}
+body[data-experience="theatre"] .scene {
+  pointer-events: none;
+}
+.stage-prop {
+  color: inherit;
+  text-decoration: none;
+}
+.stage-prop[data-available="true"] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.stage-prop[data-available="false"] {
+  pointer-events: none;
+}
+.stage-prop[data-available="true"]:hover {
+  outline: 2px solid #7c8275;
+  outline-offset: 5px;
+}
+.stage-prop:focus-visible {
+  outline: 3px solid #34584b;
+  outline-offset: 5px;
+}
+#stage-source-menu {
+  position: fixed;
+  z-index: 20;
+  bottom: 14px;
+  left: var(--gutter);
+  font:
+    12px/1.5 "Courier New",
+    monospace;
+  color: #4b5147;
+}
+#stage-source-menu summary {
+  min-width: 68px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  list-style: none;
+}
+#stage-source-menu summary::-webkit-details-marker {
+  display: none;
+}
+#stage-source-menu ul {
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  width: min(310px, calc(100vw - 30px));
+  max-height: 48vh;
+  overflow: auto;
+  background: #f6f5ef;
+  border: 1px solid #9da590;
+  box-shadow: 0 5px 24px #0002;
+}
+#stage-source-menu button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+#stage-source-menu button:focus-visible {
+  outline: 2px solid #34584b;
+  outline-offset: -2px;
+}
+#stage-source-menu[hidden],
+body:not([data-view="browse"]):not([data-view="reader"]) #stage-source-menu {
+  display: none;
+}
+@media (max-width: 720px), (max-height: 480px) {
+  #stage-source-menu {
+    left: auto;
+    right: 6px;
+    top: calc(64px + clamp(140px, 25svh, 210px) - 44px);
+    bottom: auto;
+  }
+  #stage-source-menu summary {
+    background: #f4f4f1eb;
+  }
+  #stage-source-menu ul {
+    top: 44px;
+    bottom: auto;
+    left: auto;
+    right: 0;
+  }
+  body[data-view="reader"] #stage-source-menu {
+    top: auto;
+    bottom: 8px;
+  }
+}
+@media (max-height: 480px) {
+  #stage-source-menu {
+    top: 132px;
+  }
+}
+.stage-prop[data-mount="object"],
+.stage-prop[data-mount="object"] .stage-prop-body {
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.stage-prop[data-mount="object"] img {
+  filter: drop-shadow(2px 4px 2px #241e1730);
+}
+.stage-prop[data-mount="object"]::before {
+  display: none;
+}
+.stage-prop[data-mount="tape"]::before {
+  display: none;
+}
+.stage-prop[data-mount="tape"]::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: calc(50% - 17px);
+  width: 34px;
+  height: 16px;
+  background: #c6b88b99;
+  transform: rotate(-5deg);
+  box-shadow: 0 1px 2px #39322212;
+  pointer-events: none;
+}
+.stage-prop[data-mount="tape"] .stage-prop-body {
+  padding: 0;
+  background: none;
+  box-shadow: 2px 4px 6px #29251b20;
+}
+
+.stage-prop {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+}
+.stage-prop[data-available="true"] {
+  cursor: zoom-in;
+}
+#stage-source-menu button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+#stage-source-menu button:hover {
+  background: #e9e9df;
+}
+
+.stage-hit-area {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+  pointer-events: inherit;
+}
+
+:root[data-theme="dark"] #typist {
+  filter: brightness(0.95) sepia(0.13) saturate(1.07);
+}
+:root[data-theme="dark"] #typist[data-scene="fallback"] {
+  background: transparent;
+}
+:root[data-theme="dark"] #puppet-threads {
+  stroke: #e0d0b8;
+}
+:root[data-theme="dark"] .stage-cords line {
+  stroke: #d9cab3;
+  opacity: 0.62;
+}
+:root[data-theme="dark"] .stage-prop-body {
+  filter: brightness(0.94) sepia(0.23) saturate(1.07);
+}
+:root[data-theme="dark"] .plaster-fissure {
+  filter: sepia(0.54) brightness(0.73);
+}
+:root[data-theme="dark"] .outlet-photo {
+  /* Keep the original plate lit, cutting away the daylight plaster surrounding it. */
+  clip-path: inset(47.35% 38.5% 32.2% 41.2% round 2%);
+  filter: brightness(0.65) sepia(0.18);
+}
+:root[data-theme="dark"] .chair-paper-photo {
+  filter: brightness(0.81) sepia(0.13);
+}
+:root[data-theme="dark"] .floor-reflection {
+  opacity: 0.065;
+}
+@media (max-width: 720px), (max-height: 480px) {
+  :root[data-theme="dark"]:not(.operator-room)
+    body[data-view="browse"]
+    #mobile-stage {
+    background: var(--paper);
+  }
+}

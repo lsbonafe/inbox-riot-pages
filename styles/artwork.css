@@ -1,0 +1,146 @@
+/* Hover details and enlarged art live in the browser top layer. */
+.artwork-hover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 10px 12px;
+  width: fit-content;
+  max-width: min(310px, calc(100vw - 40px));
+  overflow-wrap: anywhere;
+  transform-origin: 50% 0;
+  box-sizing: border-box;
+  border: 1px solid #a3a695;
+  background: #f6f5ed;
+  color: #30362d;
+  box-shadow: 0 5px 24px #0002;
+}
+.artwork-hover:popover-open {
+  display: block;
+}
+.artwork-hover-title {
+  margin: 0;
+  font:
+    14px/1.45 "Courier New",
+    monospace;
+}
+.artwork-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #344b40;
+  cursor: pointer;
+}
+.artwork-close:hover {
+  background: #e5e7dc;
+}
+.artwork-close:focus-visible {
+  outline: 2px solid #34584b;
+  outline-offset: -2px;
+}
+.artwork-dialog {
+  padding: 46px 24px 22px;
+  border: 1px solid #a3a695;
+  border-radius: 3px;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100svh - 32px);
+  box-sizing: border-box;
+  overflow: auto;
+  background: #f6f5ed;
+  color: #30362d;
+  box-shadow: 0 15px 80px #15211e50;
+}
+.artwork-dialog::backdrop {
+  background: #e8ece3ad;
+  backdrop-filter: blur(6px);
+}
+.artwork-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font:
+    30px/1 Georgia,
+    serif;
+}
+.artwork-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.artwork-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 1000px);
+  max-height: calc(100svh - 205px);
+  object-fit: contain;
+}
+.artwork-caption {
+  text-align: center;
+  width: 100%;
+  max-width: 70ch;
+}
+.artwork-title {
+  margin: 0;
+  font:
+    18px/1.35 Georgia,
+    serif;
+  text-wrap: pretty;
+}
+.artwork-title a {
+  color: inherit;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 0.06em;
+}
+.artwork-detail,
+.artwork-hover-detail {
+  margin: 8px 0 0;
+  font:
+    13px/1.45 "Courier New",
+    monospace;
+  text-wrap: pretty;
+}
+html:has(.artwork-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+@media (max-width: 720px) {
+  .artwork-dialog {
+    padding: 46px 14px 18px;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100svh - 20px);
+  }
+  .artwork-image {
+    max-height: calc(100svh - 190px);
+  }
+  .artwork-title {
+    font-size: 17px;
+  }
+}
+
+:root[data-theme="dark"] .artwork-dialog {
+  color: var(--ink);
+  background: #29241f;
+  border-color: var(--night-rule);
+}
+:root[data-theme="dark"] .artwork-hover {
+  color: var(--ink);
+  background: #503e31;
+  border-color: #8d7157;
+}
+:root[data-theme="dark"] .artwork-close {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .artwork-close:hover {
+  background: #3d342b;
+}
+:root[data-theme="dark"] :is(.artwork-dialog, .computer-dialog)::backdrop {
+  background: #161310b8;
+}

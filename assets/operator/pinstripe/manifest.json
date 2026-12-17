@@ -1,0 +1,2808 @@
+{
+  "model": "pinstripe-writer",
+  "name": "Pinstripe writer",
+  "computer": "Beige CRT",
+  "size": 724,
+  "artworkScale": 2,
+  "poses": [
+    {
+      "id": "chair-stand-up",
+      "label": "On the chair",
+      "kind": "typing",
+      "still": false,
+      "frames": [
+        "assets/operator/pinstripe/chair-stand-up/frame-1.webp",
+        "assets/operator/pinstripe/chair-stand-up/frame-2.webp",
+        "assets/operator/pinstripe/chair-stand-up/frame-3.webp",
+        "assets/operator/pinstripe/chair-stand-up/frame-4.webp"
+      ],
+      "powerFrames": [
+        "assets/operator/pinstripe/chair-stand-up/frame-1.webp",
+        "assets/operator/pinstripe/chair-stand-up/frame-2.webp",
+        "assets/operator/pinstripe/chair-stand-up/frame-3.webp",
+        "assets/operator/pinstripe/chair-stand-up/frame-4.webp"
+      ],
+      "actorMasks": [
+        "assets/operator/pinstripe/chair-stand-up/actor-1.png",
+        "assets/operator/pinstripe/chair-stand-up/actor-2.png",
+        "assets/operator/pinstripe/chair-stand-up/actor-3.png",
+        "assets/operator/pinstripe/chair-stand-up/actor-4.png"
+      ],
+      "screen": {
+        "polygon": [
+          [
+            476.03,
+            343.71
+          ],
+          [
+            477.71,
+            342.24
+          ],
+          [
+            480.02,
+            341.19
+          ],
+          [
+            483.38,
+            340.35
+          ],
+          [
+            487.16,
+            339.72
+          ],
+          [
+            489.89,
+            339.72
+          ],
+          [
+            490.73,
+            339.8
+          ],
+          [
+            490.56,
+            342.45
+          ],
+          [
+            490.14,
+            349.8
+          ],
+          [
+            489.64,
+            358.2
+          ],
+          [
+            489.09,
+            366.6
+          ],
+          [
+            488.5,
+            375
+          ],
+          [
+            488.04,
+            381.72
+          ],
+          [
+            487.66,
+            386.13
+          ],
+          [
+            486.91,
+            388.1
+          ],
+          [
+            485.06,
+            388.23
+          ],
+          [
+            481.28,
+            388.1
+          ],
+          [
+            477.5,
+            387.68
+          ],
+          [
+            474.77,
+            387.1
+          ],
+          [
+            473.51,
+            386.51
+          ],
+          [
+            472.67,
+            385.08
+          ],
+          [
+            472.12,
+            382.14
+          ],
+          [
+            471.91,
+            377.94
+          ],
+          [
+            471.91,
+            372.48
+          ],
+          [
+            472.12,
+            367.02
+          ],
+          [
+            472.54,
+            361.56
+          ],
+          [
+            473.3,
+            355.26
+          ],
+          [
+            474.35,
+            349.8
+          ],
+          [
+            475.19,
+            346.02
+          ]
+        ],
+        "quad": [
+          [
+            473.72,
+            339.72
+          ],
+          [
+            492.62,
+            338.04
+          ],
+          [
+            488.84,
+            389.91
+          ],
+          [
+            469.52,
+            389.28
+          ]
+        ],
+        "bounds": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "search": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "curved": true
+      },
+      "threads": [
+        [
+          {
+            "from": [
+              341.42,
+              42
+            ],
+            "to": [
+              362.42,
+              411.12
+            ],
+            "cp1": [
+              341.42,
+              185.00400000000002
+            ],
+            "cp2": [
+              398.42,
+              394.12
+            ],
+            "d": "M 341.42 42 L 362.42 411.12",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              391.54,
+              42
+            ],
+            "to": [
+              377.54,
+              391.38
+            ],
+            "cp1": [
+              391.54,
+              176.121
+            ],
+            "cp2": [
+              347.54,
+              374.38
+            ],
+            "d": "M 391.54 42 L 377.54 391.38",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              341.42,
+              42
+            ],
+            "to": [
+              369.14,
+              417.84
+            ],
+            "cp1": [
+              341.42,
+              188.028
+            ],
+            "cp2": [
+              405.14,
+              400.84
+            ],
+            "d": "M 341.42 42 L 369.14 417.84",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              391.54,
+              42
+            ],
+            "to": [
+              367.88,
+              387.18
+            ],
+            "cp1": [
+              391.54,
+              174.231
+            ],
+            "cp2": [
+              337.88,
+              370.18
+            ],
+            "d": "M 391.54 42 L 367.88 387.18",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              341.42,
+              42
+            ],
+            "to": [
+              358.22,
+              418.68
+            ],
+            "cp1": [
+              341.42,
+              188.406
+            ],
+            "cp2": [
+              394.22,
+              401.68
+            ],
+            "d": "M 341.42 42 L 358.22 418.68",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              391.54,
+              42
+            ],
+            "to": [
+              382.16,
+              383.82
+            ],
+            "cp1": [
+              391.54,
+              172.719
+            ],
+            "cp2": [
+              352.16,
+              366.82
+            ],
+            "d": "M 391.54 42 L 382.16 383.82",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              341.42,
+              42
+            ],
+            "to": [
+              343.1,
+              408.18
+            ],
+            "cp1": [
+              341.42,
+              183.681
+            ],
+            "cp2": [
+              379.1,
+              391.18
+            ],
+            "d": "M 341.42 42 L 343.1 408.18",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              391.54,
+              42
+            ],
+            "to": [
+              407.36,
+              396.84
+            ],
+            "cp1": [
+              391.54,
+              178.578
+            ],
+            "cp2": [
+              377.36,
+              379.84
+            ],
+            "d": "M 391.54 42 L 407.36 396.84",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ]
+      ],
+      "animation": {
+        "type": "shuffle",
+        "pattern": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "closed-eyes",
+      "label": "Closed eyes",
+      "kind": "typing",
+      "still": false,
+      "frames": [
+        "assets/operator/pinstripe/closed-eyes/frame-1.webp",
+        "assets/operator/pinstripe/closed-eyes/frame-2.webp",
+        "assets/operator/pinstripe/closed-eyes/frame-3.webp",
+        "assets/operator/pinstripe/closed-eyes/frame-4.webp"
+      ],
+      "powerFrames": [
+        "assets/operator/pinstripe/closed-eyes/frame-1.webp",
+        "assets/operator/pinstripe/closed-eyes/frame-2.webp",
+        "assets/operator/pinstripe/closed-eyes/frame-3.webp",
+        "assets/operator/pinstripe/closed-eyes/frame-4.webp"
+      ],
+      "actorMasks": [
+        "assets/operator/pinstripe/closed-eyes/actor-1.png",
+        "assets/operator/pinstripe/closed-eyes/actor-2.png",
+        "assets/operator/pinstripe/closed-eyes/actor-3.png",
+        "assets/operator/pinstripe/closed-eyes/actor-4.png"
+      ],
+      "screen": {
+        "polygon": [
+          [
+            476.03,
+            343.71
+          ],
+          [
+            477.71,
+            342.24
+          ],
+          [
+            480.02,
+            341.19
+          ],
+          [
+            483.38,
+            340.35
+          ],
+          [
+            487.16,
+            339.72
+          ],
+          [
+            489.89,
+            339.72
+          ],
+          [
+            490.73,
+            339.8
+          ],
+          [
+            490.56,
+            342.45
+          ],
+          [
+            490.14,
+            349.8
+          ],
+          [
+            489.64,
+            358.2
+          ],
+          [
+            489.09,
+            366.6
+          ],
+          [
+            488.5,
+            375
+          ],
+          [
+            488.04,
+            381.72
+          ],
+          [
+            487.66,
+            386.13
+          ],
+          [
+            486.91,
+            388.1
+          ],
+          [
+            485.06,
+            388.23
+          ],
+          [
+            481.28,
+            388.1
+          ],
+          [
+            477.5,
+            387.68
+          ],
+          [
+            474.77,
+            387.1
+          ],
+          [
+            473.51,
+            386.51
+          ],
+          [
+            472.67,
+            385.08
+          ],
+          [
+            472.12,
+            382.14
+          ],
+          [
+            471.91,
+            377.94
+          ],
+          [
+            471.91,
+            372.48
+          ],
+          [
+            472.12,
+            367.02
+          ],
+          [
+            472.54,
+            361.56
+          ],
+          [
+            473.3,
+            355.26
+          ],
+          [
+            474.35,
+            349.8
+          ],
+          [
+            475.19,
+            346.02
+          ]
+        ],
+        "quad": [
+          [
+            473.72,
+            339.72
+          ],
+          [
+            492.62,
+            338.04
+          ],
+          [
+            488.84,
+            389.91
+          ],
+          [
+            469.52,
+            389.28
+          ]
+        ],
+        "bounds": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "search": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "curved": true
+      },
+      "threads": [
+        [
+          {
+            "from": [
+              349.82,
+              42
+            ],
+            "to": [
+              370.82,
+              429.6
+            ],
+            "cp1": [
+              349.82,
+              193.32000000000002
+            ],
+            "cp2": [
+              406.82,
+              412.6
+            ],
+            "d": "M 349.82 42 L 370.82 429.6",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              391.96,
+              42
+            ],
+            "to": [
+              377.96,
+              406.5
+            ],
+            "cp1": [
+              391.96,
+              182.925
+            ],
+            "cp2": [
+              347.96,
+              389.5
+            ],
+            "d": "M 391.96 42 L 377.96 406.5",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              349.82,
+              42
+            ],
+            "to": [
+              367.88,
+              430.44
+            ],
+            "cp1": [
+              349.82,
+              193.698
+            ],
+            "cp2": [
+              403.88,
+              413.44
+            ],
+            "d": "M 349.82 42 L 367.88 430.44",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              391.96,
+              42
+            ],
+            "to": [
+              372.08,
+              406.5
+            ],
+            "cp1": [
+              391.96,
+              182.925
+            ],
+            "cp2": [
+              342.08,
+              389.5
+            ],
+            "d": "M 391.96 42 L 372.08 406.5",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              349.82,
+              42
+            ],
+            "to": [
+              369.14,
+              438
+            ],
+            "cp1": [
+              349.82,
+              197.1
+            ],
+            "cp2": [
+              405.14,
+              421
+            ],
+            "d": "M 349.82 42 L 369.14 438",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              391.96,
+              42
+            ],
+            "to": [
+              380.9,
+              408.6
+            ],
+            "cp1": [
+              391.96,
+              183.87
+            ],
+            "cp2": [
+              350.9,
+              391.6
+            ],
+            "d": "M 391.96 42 L 380.9 408.6",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              349.82,
+              42
+            ],
+            "to": [
+              366.62,
+              429.6
+            ],
+            "cp1": [
+              349.82,
+              193.32000000000002
+            ],
+            "cp2": [
+              402.62,
+              412.6
+            ],
+            "d": "M 349.82 42 L 366.62 429.6",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              391.96,
+              42
+            ],
+            "to": [
+              382.16,
+              408.6
+            ],
+            "cp1": [
+              391.96,
+              183.87
+            ],
+            "cp2": [
+              352.16,
+              391.6
+            ],
+            "d": "M 391.96 42 L 382.16 408.6",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ]
+      ],
+      "animation": {
+        "type": "shuffle",
+        "pattern": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "fake-eyes",
+      "label": "Paper eyes",
+      "kind": "typing",
+      "still": false,
+      "frames": [
+        "assets/operator/pinstripe/fake-eyes/frame-1.webp",
+        "assets/operator/pinstripe/fake-eyes/frame-2.webp",
+        "assets/operator/pinstripe/fake-eyes/frame-3.webp",
+        "assets/operator/pinstripe/fake-eyes/frame-4.webp"
+      ],
+      "powerFrames": [
+        "assets/operator/pinstripe/fake-eyes/frame-1.webp",
+        "assets/operator/pinstripe/fake-eyes/frame-2.webp",
+        "assets/operator/pinstripe/fake-eyes/frame-3.webp",
+        "assets/operator/pinstripe/fake-eyes/frame-4.webp"
+      ],
+      "actorMasks": [
+        "assets/operator/pinstripe/fake-eyes/actor-1.png",
+        "assets/operator/pinstripe/fake-eyes/actor-2.png",
+        "assets/operator/pinstripe/fake-eyes/actor-3.png",
+        "assets/operator/pinstripe/fake-eyes/actor-4.png"
+      ],
+      "screen": {
+        "polygon": [
+          [
+            476.03,
+            343.71
+          ],
+          [
+            477.71,
+            342.24
+          ],
+          [
+            480.02,
+            341.19
+          ],
+          [
+            483.38,
+            340.35
+          ],
+          [
+            487.16,
+            339.72
+          ],
+          [
+            489.89,
+            339.72
+          ],
+          [
+            490.73,
+            339.8
+          ],
+          [
+            490.56,
+            342.45
+          ],
+          [
+            490.14,
+            349.8
+          ],
+          [
+            489.64,
+            358.2
+          ],
+          [
+            489.09,
+            366.6
+          ],
+          [
+            488.5,
+            375
+          ],
+          [
+            488.04,
+            381.72
+          ],
+          [
+            487.66,
+            386.13
+          ],
+          [
+            486.91,
+            388.1
+          ],
+          [
+            485.06,
+            388.23
+          ],
+          [
+            481.28,
+            388.1
+          ],
+          [
+            477.5,
+            387.68
+          ],
+          [
+            474.77,
+            387.1
+          ],
+          [
+            473.51,
+            386.51
+          ],
+          [
+            472.67,
+            385.08
+          ],
+          [
+            472.12,
+            382.14
+          ],
+          [
+            471.91,
+            377.94
+          ],
+          [
+            471.91,
+            372.48
+          ],
+          [
+            472.12,
+            367.02
+          ],
+          [
+            472.54,
+            361.56
+          ],
+          [
+            473.3,
+            355.26
+          ],
+          [
+            474.35,
+            349.8
+          ],
+          [
+            475.19,
+            346.02
+          ]
+        ],
+        "quad": [
+          [
+            473.72,
+            339.72
+          ],
+          [
+            492.62,
+            338.04
+          ],
+          [
+            488.84,
+            389.91
+          ],
+          [
+            469.52,
+            389.28
+          ]
+        ],
+        "bounds": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "search": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "curved": true
+      },
+      "threads": [
+        [
+          {
+            "from": [
+              348.14,
+              42
+            ],
+            "to": [
+              369.14,
+              428.34
+            ],
+            "cp1": [
+              348.14,
+              192.753
+            ],
+            "cp2": [
+              405.14,
+              411.34
+            ],
+            "d": "M 348.14 42 L 369.14 428.34",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              386.5,
+              42
+            ],
+            "to": [
+              372.5,
+              405.24
+            ],
+            "cp1": [
+              386.5,
+              182.358
+            ],
+            "cp2": [
+              342.5,
+              388.24
+            ],
+            "d": "M 386.5 42 L 372.5 405.24",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              348.14,
+              42
+            ],
+            "to": [
+              365.36,
+              422.88
+            ],
+            "cp1": [
+              348.14,
+              190.296
+            ],
+            "cp2": [
+              401.36,
+              405.88
+            ],
+            "d": "M 348.14 42 L 365.36 422.88",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              386.5,
+              42
+            ],
+            "to": [
+              383,
+              407.76
+            ],
+            "cp1": [
+              386.5,
+              183.492
+            ],
+            "cp2": [
+              353,
+              390.76
+            ],
+            "d": "M 386.5 42 L 383 407.76",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              348.14,
+              42
+            ],
+            "to": [
+              367.46,
+              435.06
+            ],
+            "cp1": [
+              348.14,
+              195.77700000000002
+            ],
+            "cp2": [
+              403.46,
+              418.06
+            ],
+            "d": "M 348.14 42 L 367.46 435.06",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              386.5,
+              42
+            ],
+            "to": [
+              380.06,
+              409.44
+            ],
+            "cp1": [
+              386.5,
+              184.248
+            ],
+            "cp2": [
+              350.06,
+              392.44
+            ],
+            "d": "M 386.5 42 L 380.06 409.44",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              348.14,
+              42
+            ],
+            "to": [
+              371.66,
+              426.24
+            ],
+            "cp1": [
+              348.14,
+              191.80800000000002
+            ],
+            "cp2": [
+              407.66,
+              409.24
+            ],
+            "d": "M 348.14 42 L 371.66 426.24",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              386.5,
+              42
+            ],
+            "to": [
+              383.84,
+              407.76
+            ],
+            "cp1": [
+              386.5,
+              183.492
+            ],
+            "cp2": [
+              353.84,
+              390.76
+            ],
+            "d": "M 386.5 42 L 383.84 407.76",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ]
+      ],
+      "animation": {
+        "type": "shuffle",
+        "pattern": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "pointing",
+      "label": "Index fingers",
+      "kind": "typing",
+      "still": false,
+      "frames": [
+        "assets/operator/pinstripe/pointing/frame-1.webp",
+        "assets/operator/pinstripe/pointing/frame-2.webp",
+        "assets/operator/pinstripe/pointing/frame-3.webp",
+        "assets/operator/pinstripe/pointing/frame-4.webp"
+      ],
+      "powerFrames": [
+        "assets/operator/pinstripe/pointing/frame-1.webp",
+        "assets/operator/pinstripe/pointing/frame-2.webp",
+        "assets/operator/pinstripe/pointing/frame-3.webp",
+        "assets/operator/pinstripe/pointing/frame-4.webp"
+      ],
+      "actorMasks": [
+        "assets/operator/pinstripe/pointing/actor-1.png",
+        "assets/operator/pinstripe/pointing/actor-2.png",
+        "assets/operator/pinstripe/pointing/actor-3.png",
+        "assets/operator/pinstripe/pointing/actor-4.png"
+      ],
+      "screen": {
+        "polygon": [
+          [
+            476.03,
+            343.71
+          ],
+          [
+            477.71,
+            342.24
+          ],
+          [
+            480.02,
+            341.19
+          ],
+          [
+            483.38,
+            340.35
+          ],
+          [
+            487.16,
+            339.72
+          ],
+          [
+            489.89,
+            339.72
+          ],
+          [
+            490.73,
+            339.8
+          ],
+          [
+            490.56,
+            342.45
+          ],
+          [
+            490.14,
+            349.8
+          ],
+          [
+            489.64,
+            358.2
+          ],
+          [
+            489.09,
+            366.6
+          ],
+          [
+            488.5,
+            375
+          ],
+          [
+            488.04,
+            381.72
+          ],
+          [
+            487.66,
+            386.13
+          ],
+          [
+            486.91,
+            388.1
+          ],
+          [
+            485.06,
+            388.23
+          ],
+          [
+            481.28,
+            388.1
+          ],
+          [
+            477.5,
+            387.68
+          ],
+          [
+            474.77,
+            387.1
+          ],
+          [
+            473.51,
+            386.51
+          ],
+          [
+            472.67,
+            385.08
+          ],
+          [
+            472.12,
+            382.14
+          ],
+          [
+            471.91,
+            377.94
+          ],
+          [
+            471.91,
+            372.48
+          ],
+          [
+            472.12,
+            367.02
+          ],
+          [
+            472.54,
+            361.56
+          ],
+          [
+            473.3,
+            355.26
+          ],
+          [
+            474.35,
+            349.8
+          ],
+          [
+            475.19,
+            346.02
+          ]
+        ],
+        "quad": [
+          [
+            473.72,
+            339.72
+          ],
+          [
+            492.62,
+            338.04
+          ],
+          [
+            488.84,
+            389.91
+          ],
+          [
+            469.52,
+            389.28
+          ]
+        ],
+        "bounds": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "search": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "curved": true
+      },
+      "threads": [
+        [
+          {
+            "from": [
+              340.16,
+              42
+            ],
+            "to": [
+              361.16,
+              425.82
+            ],
+            "cp1": [
+              340.16,
+              191.619
+            ],
+            "cp2": [
+              397.16,
+              408.82
+            ],
+            "d": "M 340.16 42 L 361.16 425.82",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              395.32,
+              42
+            ],
+            "to": [
+              381.32,
+              403.14
+            ],
+            "cp1": [
+              395.32,
+              181.413
+            ],
+            "cp2": [
+              351.32,
+              386.14
+            ],
+            "d": "M 395.32 42 L 381.32 403.14",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              340.16,
+              42
+            ],
+            "to": [
+              356.54,
+              422.88
+            ],
+            "cp1": [
+              340.16,
+              190.296
+            ],
+            "cp2": [
+              392.54,
+              405.88
+            ],
+            "d": "M 340.16 42 L 356.54 422.88",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              395.32,
+              42
+            ],
+            "to": [
+              381.74,
+              403.14
+            ],
+            "cp1": [
+              395.32,
+              181.413
+            ],
+            "cp2": [
+              351.74,
+              386.14
+            ],
+            "d": "M 395.32 42 L 381.74 403.14",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              340.16,
+              42
+            ],
+            "to": [
+              362.42,
+              428.34
+            ],
+            "cp1": [
+              340.16,
+              192.753
+            ],
+            "cp2": [
+              398.42,
+              411.34
+            ],
+            "d": "M 340.16 42 L 362.42 428.34",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              395.32,
+              42
+            ],
+            "to": [
+              381.32,
+              403.14
+            ],
+            "cp1": [
+              395.32,
+              181.413
+            ],
+            "cp2": [
+              351.32,
+              386.14
+            ],
+            "d": "M 395.32 42 L 381.32 403.14",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              340.16,
+              42
+            ],
+            "to": [
+              359.9,
+              423.3
+            ],
+            "cp1": [
+              340.16,
+              190.485
+            ],
+            "cp2": [
+              395.9,
+              406.3
+            ],
+            "d": "M 340.16 42 L 359.9 423.3",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              395.32,
+              42
+            ],
+            "to": [
+              382.16,
+              403.56
+            ],
+            "cp1": [
+              395.32,
+              181.602
+            ],
+            "cp2": [
+              352.16,
+              386.56
+            ],
+            "d": "M 395.32 42 L 382.16 403.56",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ]
+      ],
+      "animation": {
+        "type": "shuffle",
+        "pattern": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "relaxed",
+      "label": "Leaning back",
+      "kind": "typing",
+      "still": false,
+      "frames": [
+        "assets/operator/pinstripe/relaxed/frame-1.webp",
+        "assets/operator/pinstripe/relaxed/frame-2.webp",
+        "assets/operator/pinstripe/relaxed/frame-3.webp",
+        "assets/operator/pinstripe/relaxed/frame-4.webp"
+      ],
+      "powerFrames": [
+        "assets/operator/pinstripe/relaxed/frame-1.webp",
+        "assets/operator/pinstripe/relaxed/frame-2.webp",
+        "assets/operator/pinstripe/relaxed/frame-3.webp",
+        "assets/operator/pinstripe/relaxed/frame-4.webp"
+      ],
+      "actorMasks": [
+        "assets/operator/pinstripe/relaxed/actor-1.png",
+        "assets/operator/pinstripe/relaxed/actor-2.png",
+        "assets/operator/pinstripe/relaxed/actor-3.png",
+        "assets/operator/pinstripe/relaxed/actor-4.png"
+      ],
+      "screen": {
+        "polygon": [
+          [
+            476.03,
+            343.71
+          ],
+          [
+            477.71,
+            342.24
+          ],
+          [
+            480.02,
+            341.19
+          ],
+          [
+            483.38,
+            340.35
+          ],
+          [
+            487.16,
+            339.72
+          ],
+          [
+            489.89,
+            339.72
+          ],
+          [
+            490.73,
+            339.8
+          ],
+          [
+            490.56,
+            342.45
+          ],
+          [
+            490.14,
+            349.8
+          ],
+          [
+            489.64,
+            358.2
+          ],
+          [
+            489.09,
+            366.6
+          ],
+          [
+            488.5,
+            375
+          ],
+          [
+            488.04,
+            381.72
+          ],
+          [
+            487.66,
+            386.13
+          ],
+          [
+            486.91,
+            388.1
+          ],
+          [
+            485.06,
+            388.23
+          ],
+          [
+            481.28,
+            388.1
+          ],
+          [
+            477.5,
+            387.68
+          ],
+          [
+            474.77,
+            387.1
+          ],
+          [
+            473.51,
+            386.51
+          ],
+          [
+            472.67,
+            385.08
+          ],
+          [
+            472.12,
+            382.14
+          ],
+          [
+            471.91,
+            377.94
+          ],
+          [
+            471.91,
+            372.48
+          ],
+          [
+            472.12,
+            367.02
+          ],
+          [
+            472.54,
+            361.56
+          ],
+          [
+            473.3,
+            355.26
+          ],
+          [
+            474.35,
+            349.8
+          ],
+          [
+            475.19,
+            346.02
+          ]
+        ],
+        "quad": [
+          [
+            473.72,
+            339.72
+          ],
+          [
+            492.62,
+            338.04
+          ],
+          [
+            488.84,
+            389.91
+          ],
+          [
+            469.52,
+            389.28
+          ]
+        ],
+        "bounds": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "search": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "curved": true
+      },
+      "threads": [
+        [
+          {
+            "from": [
+              341.42,
+              42
+            ],
+            "to": [
+              362.42,
+              422.46
+            ],
+            "cp1": [
+              341.42,
+              190.107
+            ],
+            "cp2": [
+              398.42,
+              405.46
+            ],
+            "d": "M 341.42 42 L 362.42 422.46",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              381.04,
+              42
+            ],
+            "to": [
+              367.04,
+              413.22
+            ],
+            "cp1": [
+              381.04,
+              185.949
+            ],
+            "cp2": [
+              337.04,
+              396.22
+            ],
+            "d": "M 381.04 42 L 367.04 413.22",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              341.42,
+              42
+            ],
+            "to": [
+              362.84,
+              427.5
+            ],
+            "cp1": [
+              341.42,
+              192.375
+            ],
+            "cp2": [
+              398.84,
+              410.5
+            ],
+            "d": "M 341.42 42 L 362.84 427.5",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              381.04,
+              42
+            ],
+            "to": [
+              369.14,
+              412.8
+            ],
+            "cp1": [
+              381.04,
+              185.76000000000002
+            ],
+            "cp2": [
+              339.14,
+              395.8
+            ],
+            "d": "M 381.04 42 L 369.14 412.8",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              341.42,
+              42
+            ],
+            "to": [
+              353.18,
+              422.46
+            ],
+            "cp1": [
+              341.42,
+              190.107
+            ],
+            "cp2": [
+              389.18,
+              405.46
+            ],
+            "d": "M 341.42 42 L 353.18 422.46",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              381.04,
+              42
+            ],
+            "to": [
+              370.82,
+              405.24
+            ],
+            "cp1": [
+              381.04,
+              182.358
+            ],
+            "cp2": [
+              340.82,
+              388.24
+            ],
+            "d": "M 381.04 42 L 370.82 405.24",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              341.42,
+              42
+            ],
+            "to": [
+              357.38,
+              434.22
+            ],
+            "cp1": [
+              341.42,
+              195.39900000000003
+            ],
+            "cp2": [
+              393.38,
+              417.22
+            ],
+            "d": "M 341.42 42 L 357.38 434.22",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              381.04,
+              42
+            ],
+            "to": [
+              369.98,
+              412.38
+            ],
+            "cp1": [
+              381.04,
+              185.571
+            ],
+            "cp2": [
+              339.98,
+              395.38
+            ],
+            "d": "M 381.04 42 L 369.98 412.38",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ]
+      ],
+      "animation": {
+        "type": "shuffle",
+        "pattern": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "looking-down",
+      "label": "Looking down",
+      "kind": "typing",
+      "still": false,
+      "frames": [
+        "assets/operator/pinstripe/looking-down/frame-1.webp",
+        "assets/operator/pinstripe/looking-down/frame-2.webp",
+        "assets/operator/pinstripe/looking-down/frame-3.webp",
+        "assets/operator/pinstripe/looking-down/frame-4.webp"
+      ],
+      "powerFrames": [
+        "assets/operator/pinstripe/looking-down/frame-1.webp",
+        "assets/operator/pinstripe/looking-down/frame-2.webp",
+        "assets/operator/pinstripe/looking-down/frame-3.webp",
+        "assets/operator/pinstripe/looking-down/frame-4.webp"
+      ],
+      "actorMasks": [
+        "assets/operator/pinstripe/looking-down/actor-1.png",
+        "assets/operator/pinstripe/looking-down/actor-2.png",
+        "assets/operator/pinstripe/looking-down/actor-3.png",
+        "assets/operator/pinstripe/looking-down/actor-4.png"
+      ],
+      "screen": {
+        "polygon": [
+          [
+            476.03,
+            343.71
+          ],
+          [
+            477.71,
+            342.24
+          ],
+          [
+            480.02,
+            341.19
+          ],
+          [
+            483.38,
+            340.35
+          ],
+          [
+            487.16,
+            339.72
+          ],
+          [
+            489.89,
+            339.72
+          ],
+          [
+            490.73,
+            339.8
+          ],
+          [
+            490.56,
+            342.45
+          ],
+          [
+            490.14,
+            349.8
+          ],
+          [
+            489.64,
+            358.2
+          ],
+          [
+            489.09,
+            366.6
+          ],
+          [
+            488.5,
+            375
+          ],
+          [
+            488.04,
+            381.72
+          ],
+          [
+            487.66,
+            386.13
+          ],
+          [
+            486.91,
+            388.1
+          ],
+          [
+            485.06,
+            388.23
+          ],
+          [
+            481.28,
+            388.1
+          ],
+          [
+            477.5,
+            387.68
+          ],
+          [
+            474.77,
+            387.1
+          ],
+          [
+            473.51,
+            386.51
+          ],
+          [
+            472.67,
+            385.08
+          ],
+          [
+            472.12,
+            382.14
+          ],
+          [
+            471.91,
+            377.94
+          ],
+          [
+            471.91,
+            372.48
+          ],
+          [
+            472.12,
+            367.02
+          ],
+          [
+            472.54,
+            361.56
+          ],
+          [
+            473.3,
+            355.26
+          ],
+          [
+            474.35,
+            349.8
+          ],
+          [
+            475.19,
+            346.02
+          ]
+        ],
+        "quad": [
+          [
+            473.72,
+            339.72
+          ],
+          [
+            492.62,
+            338.04
+          ],
+          [
+            488.84,
+            389.91
+          ],
+          [
+            469.52,
+            389.28
+          ]
+        ],
+        "bounds": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "search": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "curved": true
+      },
+      "threads": [
+        [
+          {
+            "from": [
+              349.4,
+              42
+            ],
+            "to": [
+              370.4,
+              428.76
+            ],
+            "cp1": [
+              349.4,
+              192.942
+            ],
+            "cp2": [
+              406.4,
+              411.76
+            ],
+            "d": "M 349.4 42 L 370.4 428.76",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              386.92,
+              42
+            ],
+            "to": [
+              372.92,
+              406.5
+            ],
+            "cp1": [
+              386.92,
+              182.925
+            ],
+            "cp2": [
+              342.92,
+              389.5
+            ],
+            "d": "M 386.92 42 L 372.92 406.5",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              349.4,
+              42
+            ],
+            "to": [
+              367.04,
+              422.46
+            ],
+            "cp1": [
+              349.4,
+              190.107
+            ],
+            "cp2": [
+              403.04,
+              405.46
+            ],
+            "d": "M 349.4 42 L 367.04 422.46",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              386.92,
+              42
+            ],
+            "to": [
+              382.16,
+              407.34
+            ],
+            "cp1": [
+              386.92,
+              183.303
+            ],
+            "cp2": [
+              352.16,
+              390.34
+            ],
+            "d": "M 386.92 42 L 382.16 407.34",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              349.4,
+              42
+            ],
+            "to": [
+              368.72,
+              434.64
+            ],
+            "cp1": [
+              349.4,
+              195.588
+            ],
+            "cp2": [
+              404.72,
+              417.64
+            ],
+            "d": "M 349.4 42 L 368.72 434.64",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              386.92,
+              42
+            ],
+            "to": [
+              380.06,
+              409.86
+            ],
+            "cp1": [
+              386.92,
+              184.437
+            ],
+            "cp2": [
+              350.06,
+              392.86
+            ],
+            "d": "M 386.92 42 L 380.06 409.86",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              349.4,
+              42
+            ],
+            "to": [
+              370.4,
+              427.08
+            ],
+            "cp1": [
+              349.4,
+              192.186
+            ],
+            "cp2": [
+              406.4,
+              410.08
+            ],
+            "d": "M 349.4 42 L 370.4 427.08",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          },
+          {
+            "from": [
+              386.92,
+              42
+            ],
+            "to": [
+              383,
+              406.92
+            ],
+            "cp1": [
+              386.92,
+              183.114
+            ],
+            "cp2": [
+              353,
+              389.92
+            ],
+            "d": "M 386.92 42 L 383 406.92",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ]
+      ],
+      "animation": {
+        "type": "shuffle",
+        "pattern": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "chair-head",
+      "label": "Head typing",
+      "kind": "typing",
+      "still": false,
+      "frames": [
+        "assets/operator/pinstripe/chair-head/frame-1.webp",
+        "assets/operator/pinstripe/chair-head/frame-2.webp",
+        "assets/operator/pinstripe/chair-head/frame-3.webp",
+        "assets/operator/pinstripe/chair-head/frame-4.webp"
+      ],
+      "powerFrames": [
+        "assets/operator/pinstripe/chair-head/frame-1.webp",
+        "assets/operator/pinstripe/chair-head/frame-2.webp",
+        "assets/operator/pinstripe/chair-head/frame-3.webp",
+        "assets/operator/pinstripe/chair-head/frame-4.webp"
+      ],
+      "actorMasks": [
+        "assets/operator/pinstripe/chair-head/actor-1.png",
+        "assets/operator/pinstripe/chair-head/actor-2.png",
+        "assets/operator/pinstripe/chair-head/actor-3.png",
+        "assets/operator/pinstripe/chair-head/actor-4.png"
+      ],
+      "screen": {
+        "polygon": [
+          [
+            476.03,
+            343.71
+          ],
+          [
+            477.71,
+            342.24
+          ],
+          [
+            480.02,
+            341.19
+          ],
+          [
+            483.38,
+            340.35
+          ],
+          [
+            487.16,
+            339.72
+          ],
+          [
+            489.89,
+            339.72
+          ],
+          [
+            490.73,
+            339.8
+          ],
+          [
+            490.56,
+            342.45
+          ],
+          [
+            490.14,
+            349.8
+          ],
+          [
+            489.64,
+            358.2
+          ],
+          [
+            489.09,
+            366.6
+          ],
+          [
+            488.5,
+            375
+          ],
+          [
+            488.04,
+            381.72
+          ],
+          [
+            487.66,
+            386.13
+          ],
+          [
+            486.91,
+            388.1
+          ],
+          [
+            485.06,
+            388.23
+          ],
+          [
+            481.28,
+            388.1
+          ],
+          [
+            477.5,
+            387.68
+          ],
+          [
+            474.77,
+            387.1
+          ],
+          [
+            473.51,
+            386.51
+          ],
+          [
+            472.67,
+            385.08
+          ],
+          [
+            472.12,
+            382.14
+          ],
+          [
+            471.91,
+            377.94
+          ],
+          [
+            471.91,
+            372.48
+          ],
+          [
+            472.12,
+            367.02
+          ],
+          [
+            472.54,
+            361.56
+          ],
+          [
+            473.3,
+            355.26
+          ],
+          [
+            474.35,
+            349.8
+          ],
+          [
+            475.19,
+            346.02
+          ]
+        ],
+        "quad": [
+          [
+            473.72,
+            339.72
+          ],
+          [
+            492.62,
+            338.04
+          ],
+          [
+            488.84,
+            389.91
+          ],
+          [
+            469.52,
+            389.28
+          ]
+        ],
+        "bounds": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "search": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "curved": true
+      },
+      "threads": [
+        [
+          {
+            "from": [
+              304.04,
+              42
+            ],
+            "to": [
+              325.04,
+              254.88
+            ],
+            "cp1": [
+              304.04,
+              114.696
+            ],
+            "cp2": [
+              361.04,
+              237.88
+            ],
+            "d": "M 304.04 42 L 325.04 254.88",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              304.04,
+              42
+            ],
+            "to": [
+              383.84,
+              337.2
+            ],
+            "cp1": [
+              304.04,
+              151.74
+            ],
+            "cp2": [
+              419.84,
+              320.2
+            ],
+            "d": "M 304.04 42 L 383.84 337.2",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              304.04,
+              42
+            ],
+            "to": [
+              389.3,
+              364.08
+            ],
+            "cp1": [
+              304.04,
+              163.83599999999998
+            ],
+            "cp2": [
+              425.3,
+              347.08
+            ],
+            "d": "M 304.04 42 L 389.3 364.08",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ],
+        [
+          {
+            "from": [
+              304.04,
+              42
+            ],
+            "to": [
+              315.8,
+              244.8
+            ],
+            "cp1": [
+              304.04,
+              110.16000000000001
+            ],
+            "cp2": [
+              351.8,
+              227.8
+            ],
+            "d": "M 304.04 42 L 315.8 244.8",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": true,
+            "slack": false
+          }
+        ]
+      ],
+      "animation": {
+        "type": "ordered",
+        "pattern": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "stepMs": 145,
+        "contact": 2
+      }
+    },
+    {
+      "id": "unplugged",
+      "label": "Asleep",
+      "kind": "rest",
+      "still": true,
+      "frames": [
+        "assets/operator/pinstripe/unplugged/frame-1.webp"
+      ],
+      "powerFrames": [
+        "assets/operator/pinstripe/unplugged/frame-1.webp"
+      ],
+      "actorMasks": [
+        "assets/operator/pinstripe/unplugged/actor-1.png"
+      ],
+      "screen": {
+        "polygon": [
+          [
+            476.03,
+            343.71
+          ],
+          [
+            477.71,
+            342.24
+          ],
+          [
+            480.02,
+            341.19
+          ],
+          [
+            483.38,
+            340.35
+          ],
+          [
+            487.16,
+            339.72
+          ],
+          [
+            489.89,
+            339.72
+          ],
+          [
+            490.73,
+            339.8
+          ],
+          [
+            490.56,
+            342.45
+          ],
+          [
+            490.14,
+            349.8
+          ],
+          [
+            489.64,
+            358.2
+          ],
+          [
+            489.09,
+            366.6
+          ],
+          [
+            488.5,
+            375
+          ],
+          [
+            488.04,
+            381.72
+          ],
+          [
+            487.66,
+            386.13
+          ],
+          [
+            486.91,
+            388.1
+          ],
+          [
+            485.06,
+            388.23
+          ],
+          [
+            481.28,
+            388.1
+          ],
+          [
+            477.5,
+            387.68
+          ],
+          [
+            474.77,
+            387.1
+          ],
+          [
+            473.51,
+            386.51
+          ],
+          [
+            472.67,
+            385.08
+          ],
+          [
+            472.12,
+            382.14
+          ],
+          [
+            471.91,
+            377.94
+          ],
+          [
+            471.91,
+            372.48
+          ],
+          [
+            472.12,
+            367.02
+          ],
+          [
+            472.54,
+            361.56
+          ],
+          [
+            473.3,
+            355.26
+          ],
+          [
+            474.35,
+            349.8
+          ],
+          [
+            475.19,
+            346.02
+          ]
+        ],
+        "quad": [
+          [
+            473.72,
+            339.72
+          ],
+          [
+            492.62,
+            338.04
+          ],
+          [
+            488.84,
+            389.91
+          ],
+          [
+            469.52,
+            389.28
+          ]
+        ],
+        "bounds": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "search": [
+          471,
+          339,
+          491,
+          389
+        ],
+        "curved": true
+      },
+      "threads": [
+        [
+          {
+            "from": [
+              364.94,
+              42
+            ],
+            "to": [
+              385.94,
+              545.94
+            ],
+            "cp1": [
+              364.94,
+              245.67300000000003
+            ],
+            "cp2": [
+              421.94,
+              528.94
+            ],
+            "d": "M 364.94 42 C 364.94 245.67300000000003 421.94 528.94 385.94 545.94",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": false,
+            "slack": true
+          },
+          {
+            "from": [
+              478.9,
+              42
+            ],
+            "to": [
+              464.9,
+              438.42
+            ],
+            "cp1": [
+              478.9,
+              197.28900000000002
+            ],
+            "cp2": [
+              434.9,
+              421.42
+            ],
+            "d": "M 478.9 42 C 478.9 197.28900000000002 434.9 421.42 464.9 438.42",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": false,
+            "slack": true
+          }
+        ]
+      ],
+      "headRestThreads": [
+        [
+          {
+            "from": [
+              376.7,
+              42
+            ],
+            "to": [
+              397.7,
+              367.44
+            ],
+            "cp1": [
+              376.7,
+              165.348
+            ],
+            "cp2": [
+              433.7,
+              350.44
+            ],
+            "d": "M 376.7 42 C 376.7 165.348 433.7 350.44 397.7 367.44",
+            "width": 0.84,
+            "opacity": 0.61,
+            "straight": false,
+            "slack": true
+          }
+        ]
+      ]
+    }
+  ]
+}

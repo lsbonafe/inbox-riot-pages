@@ -1,0 +1,426 @@
+{
+  "settleDelayMs": 0,
+  "inventory": {
+    "portrait": {
+      "src": "assets/about/editor-portrait.jpg",
+      "material": "frame",
+      "x": 5,
+      "y": 8,
+      "width": 19,
+      "tilt": -4,
+      "credit": "Lucas \u2014 supplied portrait",
+      "relation": "The owner and the publication landing set.",
+      "imageWidth": 1278,
+      "imageHeight": 1231,
+      "origin": "provided",
+      "presentation": {
+        "shape": "rectangle",
+        "format": "matted",
+        "finish": "original",
+        "glazing": "none"
+      },
+      "rig": {
+        "profile": "rigid-plate",
+        "coordinateSpace": "carrier",
+        "contacts": [
+          {
+            "x": 0.23,
+            "y": 0.01,
+            "hardware": "ring"
+          },
+          {
+            "x": 0.77,
+            "y": 0.01,
+            "hardware": "ring"
+          }
+        ],
+        "pivot": {
+          "x": 0.5,
+          "y": 0.01
+        },
+        "centerOfMass": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "restAngleDeg": -4
+      }
+    },
+    "bedroom": {
+      "src": "assets/room/nicole-eisenman-bedroom.png",
+      "material": "frame",
+      "x": 31,
+      "y": 0,
+      "width": 40,
+      "tilt": 2,
+      "credit": "Nicole Eisenman \u2014 Van Gogh\u2019s Bedroom",
+      "relation": "A room full of images; the desktop and its competing frames.",
+      "imageWidth": 1000,
+      "imageHeight": 720,
+      "source": "https://whitney.org/collection/works/10037",
+      "origin": "external",
+      "presentation": {
+        "shape": "rectangle",
+        "format": "matted",
+        "finish": "original",
+        "glazing": "none"
+      },
+      "rig": {
+        "profile": "rigid-plate",
+        "coordinateSpace": "carrier",
+        "contacts": [
+          {
+            "x": 0.23,
+            "y": 0.01,
+            "hardware": "ring"
+          },
+          {
+            "x": 0.77,
+            "y": 0.01,
+            "hardware": "ring"
+          }
+        ],
+        "pivot": {
+          "x": 0.5,
+          "y": 0.01
+        },
+        "centerOfMass": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "restAngleDeg": 2
+      }
+    },
+    "moonassi": {
+      "src": "assets/room/moonassi-sinking-of-you.png",
+      "material": "frame",
+      "x": 3,
+      "y": 60,
+      "width": 31,
+      "tilt": -2,
+      "credit": "Moonassi \u2014 Sinking of you",
+      "relation": "A different viewpoint on immersion and divided attention.",
+      "imageWidth": 1000,
+      "imageHeight": 710,
+      "source": "https://images.squarespace-cdn.com/content/v1/52dc4077e4b021f2d9370ec5/1564628926671-1FSRJTEW4GMDL60HRJY8/0039P_Sinking-of-you_2010_WEB.jpg",
+      "origin": "external",
+      "presentation": {
+        "shape": "rectangle",
+        "format": "matted",
+        "finish": "original",
+        "glazing": "none"
+      },
+      "rig": {
+        "profile": "rigid-plate",
+        "coordinateSpace": "carrier",
+        "contacts": [
+          {
+            "x": 0.23,
+            "y": 0.01,
+            "hardware": "ring"
+          },
+          {
+            "x": 0.77,
+            "y": 0.01,
+            "hardware": "ring"
+          }
+        ],
+        "pivot": {
+          "x": 0.5,
+          "y": 0.01
+        },
+        "centerOfMass": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "restAngleDeg": -2
+      }
+    },
+    "note": {
+      "src": "assets/room/on-repeat-note.png",
+      "material": "note",
+      "x": 85.5,
+      "y": 64.6,
+      "width": 13.3,
+      "tilt": 6,
+      "credit": "On repeat",
+      "displayTitle": "?",
+      "relation": "A handwritten note for the most-played track.",
+      "imageWidth": 566,
+      "imageHeight": 750,
+      "origin": "generated",
+      "presentation": {
+        "shape": "rectangle",
+        "format": "original",
+        "finish": "original",
+        "glazing": "none"
+      },
+      "rig": {
+        "profile": "sheet",
+        "coordinateSpace": "source",
+        "contacts": [
+          {
+            "x": 0.49,
+            "y": 0.035,
+            "hardware": "pin"
+          }
+        ],
+        "pivot": {
+          "x": 0.49,
+          "y": 0.035
+        },
+        "centerOfMass": {
+          "x": 0.557607,
+          "y": 0.52
+        },
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      }
+    },
+    "landscape": {
+      "src": "assets/room/vintage-lake-photo.png",
+      "material": "print",
+      "x": 9,
+      "y": 41,
+      "width": 12,
+      "tilt": 3,
+      "credit": "Henry Troth \u2014 historical landscape photograph, 1898",
+      "relation": "Water and landscape seen from another time.",
+      "imageWidth": 640,
+      "imageHeight": 454,
+      "source": "https://www.loc.gov/pictures/item/98503604/",
+      "origin": "external",
+      "presentation": {
+        "shape": "rectangle",
+        "format": "pinned",
+        "finish": "original",
+        "glazing": "none"
+      },
+      "rig": {
+        "profile": "sheet",
+        "coordinateSpace": "carrier",
+        "contacts": [
+          {
+            "x": 0.5,
+            "y": 0.008,
+            "hardware": "pin"
+          }
+        ],
+        "pivot": {
+          "x": 0.5,
+          "y": 0.008
+        },
+        "centerOfMass": {
+          "x": 0.519035,
+          "y": 0.52
+        },
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      }
+    },
+    "collage": {
+      "src": "assets/room/paper-collage.png",
+      "material": "print",
+      "x": 62,
+      "y": 62,
+      "width": 18,
+      "tilt": -7,
+      "credit": "Generated photocopy collage \u2014 existing demo asset",
+      "relation": "Fragments, rearrangement and competing signals.",
+      "imageWidth": 500,
+      "imageHeight": 471,
+      "origin": "generated",
+      "displayTitle": "Paper, ink, loose ends",
+      "presentation": {
+        "shape": "rectangle",
+        "format": "original",
+        "finish": "original",
+        "glazing": "none"
+      },
+      "rig": {
+        "profile": "sheet",
+        "coordinateSpace": "source",
+        "contacts": [
+          {
+            "x": 0.49,
+            "y": 0.035,
+            "hardware": "pin"
+          }
+        ],
+        "pivot": {
+          "x": 0.49,
+          "y": 0.035
+        },
+        "centerOfMass": {
+          "x": 0.433903,
+          "y": 0.52
+        },
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      }
+    },
+    "standing-pinstripe": {
+      "src": "assets/about/standing-pinstripe.jpg",
+      "material": "frame",
+      "x": 75,
+      "y": 0,
+      "width": 24,
+      "tilt": -1,
+      "displayTitle": "Before the stabbing - Maurizio Cattelan / Pierpaolo Ferrari",
+      "credit": "Lucas — supplied standing portrait",
+      "relation": "A full-length pinstripe portrait from the writer’s visual study. Display label supplied by Lucas.",
+      "imageWidth": 800,
+      "imageHeight": 1200,
+      "origin": "generated",
+      "presentation": {
+        "shape": "rectangle",
+        "format": "flush",
+        "finish": "walnut",
+        "glazing": "none",
+        "ratio": 0.66
+      },
+      "rig": {
+        "profile": "rigid-plate",
+        "coordinateSpace": "carrier",
+        "contacts": [
+          {
+            "x": 0.5,
+            "y": 0.008,
+            "hardware": "pin"
+          }
+        ],
+        "pivot": {
+          "x": 0.5,
+          "y": 0.008
+        },
+        "centerOfMass": {
+          "x": 0.486459,
+          "y": 0.52
+        },
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      }
+    },
+    "yellow-house": {
+      "src": "assets/about/yellow-house.jpg",
+      "material": "frame",
+      "x": 40.8,
+      "y": 51.5,
+      "width": 20.1,
+      "tilt": 1,
+      "displayTitle": "Stay! - Van Gogh and Gauguin at Yellow House",
+      "credit": "Lucas — supplied sunflower collage",
+      "relation": "A surreal collage of a visit with sunflowers at the Yellow House.",
+      "imageWidth": 991,
+      "imageHeight": 1400,
+      "origin": "provided",
+      "presentation": {
+        "shape": "rectangle",
+        "format": "flush",
+        "finish": "oak",
+        "glazing": "none",
+        "ratio": 0.7
+      },
+      "rig": {
+        "profile": "rigid-plate",
+        "coordinateSpace": "carrier",
+        "contacts": [
+          {
+            "x": 0.23,
+            "y": 0.01,
+            "hardware": "ring"
+          },
+          {
+            "x": 0.77,
+            "y": 0.01,
+            "hardware": "ring"
+          }
+        ],
+        "pivot": {
+          "x": 0.5,
+          "y": 0.01
+        },
+        "centerOfMass": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "restAngleDeg": 1
+      }
+    }
+  },
+  "sets": {
+    "landing": [
+      "portrait",
+      "bedroom",
+      "moonassi",
+      "note",
+      "landscape",
+      "collage",
+      "standing-pinstripe",
+      "yellow-house"
+    ]
+  },
+  "selection": {
+    "metric": "visible-text-area"
+  },
+  "motion": {
+    "speedScale": 1,
+    "swayScale": 1,
+    "flexScale": 0.8
+  },
+  "physics": {
+    "wallWidthM": 2.4,
+    "frameBorderM": 0.025,
+    "doubleLineStiffness": 24
+  },
+  "interaction": {
+    "hoverDelayMs": 240,
+    "hideDelayMs": 160
+  },
+  "idleSway": {
+    "propId": "note",
+    "firstAfterMs": 12000,
+    "intervalMs": 36000,
+    "angularSpeed": 0.18
+  },
+  "scope": "about"
+}

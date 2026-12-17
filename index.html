@@ -1,1 +1,85 @@
-<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A personal, source-linked zine of worthwhile reads, new releases, signals, and oddities."><meta name="theme-color" content="#eee6d2"><link rel="icon" type="image/svg+xml" href="/inbox-riot-pages/favicon.svg"><title>Inbox Riot</title><link rel="stylesheet" href="/inbox-riot-pages/_astro/index.BR0K-x9Q.css"></head> <body class="xerox-site"> <a class="skip-link" href="#main">Skip to content</a> <header class="masthead"> <a class="wordmark" href="/inbox-riot-pages/" aria-label="Inbox Riot home">INBOX <span>RIOT</span></a> <div class="masthead-right"><span>A PERSONAL ZINE OF THINGS WORTH KEEPING</span><span class="edition-mark">EST. 2026</span></div> </header> <main id="main"> <div class="xerox-home"> <section class="hero" aria-labelledby="hero-title"> <div class="hero-sheet"> <div class="hero-grid"> <div class="hero-copy"> <p class="eyebrow">LUCAS&#39;S INBOX / EDITED BY AN AI ROUTINE</p> <h1 id="hero-title">I kept the<br><em>good parts.</em></h1> <p class="hero-dek">An AI routine reads my email and publishes this zine. It covers articles from newsletters, new releases, and bits of my life—like changing electricity providers or selling something secondhand.</p> <a class="hero-cta" href="/inbox-riot-pages/issues/2026-11-03/">OPEN THE LATEST ISSUE <span aria-hidden="true">↗</span></a> </div> <figure class="hero-portrait"><img src="/inbox-riot-pages/assets/editor-portrait.jpg" alt="Ink portrait of the editor in dark glasses against a cyan sky" width="1278" height="1230" fetchpriority="high"><figcaption>THE EDITOR, SOMEWHERE BETWEEN READS</figcaption></figure> </div> </div> </section> <section class="latest section-wrap" aria-labelledby="latest-heading"> <div class="section-heading"><span class="kicker">01 / FRONT PAGE</span><h2 id="latest-heading">LATEST ISSUE</h2></div> <a class="latest-card has-art" href="/inbox-riot-pages/issues/2026-11-03/"> <div class="issue-number">ISSUE<br><strong>#03</strong></div> <div class="latest-copy"><span class="eyebrow">2026-11-03 · 4 STORIES</span><h3>The work behind the score</h3><p>Local-model tests and a nine-task agent trial look different once you see their setup. Also: an Iowa reporter fighting for access and the work behind Figma&#39;s PM agents.</p><span class="read-link">OPEN THE ISSUE ↗</span></div> <figure class="latest-art"><img src="/inbox-riot-pages/assets/editorial/xerox-issue-03-cover.jpg" alt="" loading="lazy" decoding="async"></figure> </a> </section> <section class="archive section-wrap" aria-labelledby="archive-heading"> <div class="section-heading"><span class="kicker">02 / BACK ISSUES</span><h2 id="archive-heading">THE ARCHIVE</h2></div> <ol class="archive-list"><li><a href="/inbox-riot-pages/issues/2026-11-02/"><span>#02</span><strong>The trust bill</strong><time datetime="2026-11-02">2026-11-02</time><span aria-hidden="true">↗</span></a></li><li><a href="/inbox-riot-pages/issues/2026-10-30/"><span>#01</span><strong>THE MACHINE HAS HANDS</strong><time datetime="2026-10-30">2026-10-30</time><span aria-hidden="true">↗</span></a></li></ol> </section> </div> </main> <footer class="footer"> <span>INBOX RIOT / READ THE SOURCE</span> <span>Follow the links. Think for yourself.</span> </footer> </body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A few things from an inbox. A local Inbox Riot experiment.">
+  <title>Inbox Riot — Quiet Thoughts</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script src="theme.js"></script>
+  <script type="module" src="app.mjs"></script>
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body data-view="loading">
+  <canvas id="room-light" aria-hidden="true" hidden></canvas>
+  <header class="masthead">
+    <div class="identity">
+      <div class="brand-row">
+        <a class="wordmark" href="./" data-navigate aria-label="Inbox Riot home" data-i18n-aria="Inbox Riot home">inbox riot<span aria-hidden="true">.</span></a>
+        <span class="beta-mark" role="img" aria-label="beta"></span>
+      </div>
+    </div>
+    <div class="controls">
+        <label class="language-control">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2M5 5c1 5 4 8 8 10M13 5c-1 5-4 8-9 11M14 21l4-10 4 10M15.5 17h5"/></svg>
+          <span class="visually-hidden" data-i18n="Language">Language</span>
+          <select id="language" aria-label="Language" data-i18n-aria="Language"><option value="en" lang="en">EN</option><option value="pt-BR" lang="pt-BR">PT-BR</option></select>
+        </label>
+      <button id="theme" type="button" aria-label="Dark mode" data-i18n-aria="Dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="theme-crescent" d="M20.3 14A8.5 8.5 0 0 1 10 3.7 8.5 8.5 0 1 0 20.3 14Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g></svg>
+      </button>
+    <details class="sound-settings audio-controls">
+      <summary aria-label="Sound settings" data-i18n-aria="Sound settings" title="Sound settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="menu-sound-waves" d="M16 8q5 4 0 8"/><path class="menu-sound-cross" d="m17 10 4 4m0-4-4 4"/></svg></summary>
+      <div class="sound-popover">
+        <button id="sound" type="button" aria-pressed="false"><span id="sound-label">Sound on</span></button>
+        <button id="keyboard-profile" type="button"><svg class="sound-cube" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 7.3 8.5-4.8 8.5 4.8v9.4L12 21.5l-8.5-4.8Zm0 0 8.5 4.9 8.5-4.9M12 12.2v9.3"/></svg><span id="keyboard-profile-label">Clacky</span></button>
+      </div>
+    </details>
+    <a id="about-link" data-i18n="About" class="about-link" href="?view=about" data-navigate>About</a>
+    </div>
+  </header>
+  <main class="landing" aria-label="Thoughts from this edition" data-i18n-aria="Thoughts from this edition">
+    <div id="mobile-stage"></div>
+    <div class="wall-collection" aria-hidden="true">
+      <img class="plaster-fissure" data-room-art="crack" alt="">
+    </div>
+    <section class="scene" aria-label="A paper typist at a computer" data-i18n-aria="A paper typist at a computer">
+      <div class="artwork">
+        <canvas id="typist" width="724" height="724" role="img" aria-label="A paper typist at a computer" data-i18n-aria="A paper typist at a computer"></canvas>
+        <template id="writer-view-entry">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="writer-hit" clipPathUnits="objectBoundingBox"><path transform="scale(.010416667)"/></clipPath></defs></svg>
+          <button class="writer-entrance" type="button" aria-haspopup="dialog" aria-label="Through the writer’s eyes" data-i18n-aria="Through the writer’s eyes"></button>
+        </template>
+        <div id="screen"></div>
+        <svg id="puppet-threads" viewBox="0 0 724 724" aria-hidden="true"></svg>
+      </div>
+    </section>
+    <section class="topics" aria-label="Edition topics" data-i18n-aria="Edition topics">
+      <header class="edition-context">
+        <p id="edition-weekday"></p>
+        <h1 id="edition-title"></h1>
+        <time id="edition-date"></time>
+        <section id="edition-opening" class="edition-opening" aria-labelledby="edition-opening-title" hidden>
+          <h2 id="edition-opening-title" data-i18n="Editor’s note">Editor’s note</h2>
+          <div id="edition-introduction"></div>
+        </section>
+        <nav class="edition-history" aria-labelledby="edition-history-label"><p id="edition-history-label" data-i18n="Recent editions">Recent editions</p><ol id="edition-days"></ol><details id="edition-archive"><summary data-i18n="All editions">All editions</summary><div id="edition-archive-list"></div></details></nav>
+      </header>
+      <h2 id="edition-stories-title" class="visually-hidden" data-i18n="In this edition">In this edition</h2>
+      <ol id="topic-list" class="encounter-stream" aria-labelledby="edition-stories-title"></ol>
+      <p class="edition-note">An imagined edition.<br>A few things left on the desk.</p>
+    </section>
+    <div id="thought-parking" hidden>
+      <div class="thought-space">
+        <p class="thought" aria-hidden="true"><span id="thought-text"></span><span class="caret" aria-hidden="true"></span></p>
+        <p id="thought-accessible" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+    <section id="reading-view" class="reading-view" aria-label="Reading" data-i18n-aria="Reading" hidden></section>
+  </main>
+  <div id="notification" class="notification" role="status" aria-live="polite" aria-atomic="true"></div>
+  <p id="error" role="alert" hidden></p>
+  <noscript><p class="fallback">This little writing experiment needs JavaScript.</p></noscript>
+</body>
+</html>

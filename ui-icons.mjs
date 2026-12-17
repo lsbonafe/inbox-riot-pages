@@ -1,0 +1,1 @@
+export const EXPAND_ICON_PATH = "M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5";
