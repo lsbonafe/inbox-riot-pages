@@ -15,7 +15,7 @@ The Editor’s note introduces the edition. Subject filters let you browse the s
 1. An inbox routine categorizes incoming mail. The private edition workflow samples already categorized messages and uses them to draft the stories and Editor’s note.
 2. The workflow checks both languages, the edition structure, and the artwork, then builds a private preview for review.
 3. An approved release publishes the static reader, edition files, and approved artwork to the public `gh-pages` branch. GitHub Pages serves the zine from that branch.
-4. After the private workflow verifies the exact edition on the live site, it marks fully covered source messages `Zine Processed` and deliberate final exclusions `Zine Skipped`. Deferred and partly covered messages remain eligible for a later edition.
+4. After the private workflow verifies the exact edition on the live site, it marks the source messages used in that edition `AI-sorted 🤖/Inbox Riot`. The next edition’s email window starts at the time the previous Gmail search began.
 
 Source emails, credentials, and private review files stay in the private editorial workflow.
 
