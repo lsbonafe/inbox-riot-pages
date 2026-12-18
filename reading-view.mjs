@@ -2,6 +2,59 @@ import { renderEncounter } from "./encounters.mjs";
 import { element } from "./reader.mjs";
 import { t } from "./i18n.mjs";
 import { createStoryNavigator } from "./story-navigator.mjs";
+import { Lifetime } from "./lifetime.mjs";
+
+// Keep the same paragraph in sight when the room moves beside the text.
+function trackPosition(opening, current) {
+  let width = innerWidth,
+    mark;
+  const offset = (target) => {
+    return parseFloat(
+      document.documentElement.style.getPropertyValue(
+        target === opening ? "--switcher-top" : "--article-clearance",
+      ),
+    );
+  };
+  function remember() {
+    if (innerWidth !== width) return;
+    const target =
+      opening.getBoundingClientRect().bottom > offset(opening)
+        ? opening
+        : current().article;
+    if (!target.offsetHeight) return;
+    mark = {
+      target,
+      fraction:
+        (offset(target) - target.getBoundingClientRect().top) /
+        target.offsetHeight,
+    };
+  }
+  const lifetime = new Lifetime();
+  lifetime.listen(window, "scrollend", remember, { passive: true });
+  return {
+    remember,
+    reflow() {
+      if (innerWidth === width) return;
+      width = innerWidth;
+      if (!mark || scrollY <= 0) return;
+      const { target, fraction } = mark;
+      if (
+        !target.offsetHeight ||
+        (target !== opening && target !== current().article)
+      )
+        return;
+      scrollBy({
+        top:
+          target.getBoundingClientRect().top +
+          fraction * target.offsetHeight -
+          offset(target),
+        behavior: "instant",
+      });
+    },
+    dispose: () => lifetime.dispose(),
+  };
+}
+
 export function createReadingView({
   state,
   mobile,
@@ -15,6 +68,7 @@ export function createReadingView({
 }) {
   const $ = (selector) => document.querySelector(selector);
   let storyNav,
+    position,
     editionId,
     subject = "",
     typingSummary = null;
@@ -137,6 +191,12 @@ export function createReadingView({
           jumpTopic(topic.id, { ...options, anchor: article.id }),
       });
       $("#topic-list").before(storyNav.nav);
+      if (
+        wallStage &&
+        state.edition.edition.introduction &&
+        !document.body.dataset.openingStudy
+      )
+        position = trackPosition($("#edition-opening"), storyNav.current);
     } else renderTopicSwitcher();
   }
 
@@ -191,6 +251,13 @@ export function createReadingView({
         (topic) => topic.id === state.writer?.selected,
       ) ?? 0,
     );
+    storyNav?.setMobile(
+      Boolean(
+        position &&
+        (mobile.matches || innerHeight < 481) &&
+        document.body.dataset.view === "browse",
+      ),
+    );
     positionScene(index);
     if (
       !state.edition ||
@@ -232,6 +299,7 @@ export function createReadingView({
       `${mobile.matches ? 128 : Math.min(640, innerHeight - 140)}px`,
     );
     clipTopics();
+    position?.reflow();
     syncScene();
     scene.invalidate();
     selection();
@@ -290,6 +358,16 @@ export function createReadingView({
   }
 
   return {
+    rememberPosition: () => position?.remember(),
+    leaveEdition() {
+      position?.dispose();
+      position = undefined;
+      storyNav?.setMobile(false);
+    },
+    restoreArchiveFocus(target) {
+      storyNav?.openArchive();
+      target.focus({ preventScroll: !target.closest("dialog[open]") });
+    },
     visibleStory: () => storyNav?.visibleStory(),
     storyForJump: (index, anchor) => storyNav?.reveal(index, anchor),
     restoreStoryAnchor,

@@ -57,7 +57,7 @@ function renderRecent(target, entries, currentId, currentYear, count) {
       }),
     );
     link.title = title;
-    link.append(dateNode(entry, label));
+    link.append(dateNode(entry, label), element("span", title, "recent-name"));
     li.append(link);
     target.append(li);
   }
@@ -120,7 +120,12 @@ function archiveYear(year, months, currentId, bookmark) {
 }
 
 export function bookmarkEditionArchive(archive) {
-  if (!archive.open) return null;
+  if (
+    !archive.open ||
+    (document.body.hasAttribute("data-mobile-reader") &&
+      !archive.closest("dialog[open]"))
+  )
+    return null;
   const openYear = archive.querySelector(".archive-year[open]");
   const openMonth = openYear?.querySelector(".archive-month[open]");
   const active = document.activeElement;

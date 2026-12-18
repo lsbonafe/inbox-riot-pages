@@ -68,18 +68,24 @@ export function localizeContent(value, key = "") {
     ? t(value)
     : value;
 }
-export function assertTranslations(value, translations, key = "") {
+export function assertTranslations(value, translations, key = "", selected) {
   if (Array.isArray(value)) {
-    for (const item of value) assertTranslations(item, translations, key);
+    for (const item of value)
+      assertTranslations(item, translations, key, selected);
   } else if (value && typeof value === "object") {
     for (const [k, v] of Object.entries(value)) {
       if (k === "label" && typeof value.date === "string") continue;
-      assertTranslations(v, translations, k);
+      assertTranslations(v, translations, k, selected);
     }
-  } else if (
-    typeof value === "string" &&
-    translatable(key, value) &&
-    (typeof translations[value] !== "string" || !translations[value].trim())
-  )
-    throw Error(`Missing PT-BR translation: ${value}`);
+  } else if (typeof value === "string" && translatable(key, value)) {
+    if (typeof translations[value] !== "string" || !translations[value].trim())
+      throw Error(`Missing PT-BR translation: ${value}`);
+    if (selected) selected[value] = translations[value];
+  }
+}
+
+export function translationSubset(content, translations) {
+  const selected = Object.create(null);
+  assertTranslations(content, translations, "", selected);
+  return selected;
 }

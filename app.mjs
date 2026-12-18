@@ -1,8 +1,10 @@
+import { TranslationStore } from "./edition-locale.mjs";
 import { selectEnvironment } from "./workshop-layout.mjs";
 import { FrameLoop } from "./frame-loop.mjs";
 import {
   applyPageSettings,
-  languageUI,
+  initializeLanguage,
+  changeLanguage,
   watchRoomTheme,
 } from "./page-settings.mjs";
 import { createReadingView } from "./reading-view.mjs";
@@ -14,13 +16,7 @@ import { createSoundControls } from "./sound-controls.mjs";
 import { createBrowsePoses } from "./scene-assets.mjs";
 import { measureWallSet } from "./text-selection.mjs";
 import { WallStage } from "./wall-stage.mjs";
-import {
-  t,
-  setLanguage,
-  currentLanguage,
-  preferredLanguage,
-  LANGUAGE_KEY,
-} from "./i18n.mjs";
+import { t, currentLanguage } from "./i18n.mjs";
 import { ThoughtWriter, validateSettings } from "./controller.mjs";
 import { KeyboardAudio } from "./keyboard.mjs";
 import { validateTypistManifest } from "./typist.mjs";
@@ -50,15 +46,11 @@ async function main() {
   document.body.dataset.experience = config.theatre.enabled
     ? "theatre"
     : "stream";
-  const translations = await json("locales/pt-BR.json");
-  let savedLanguage;
-  try {
-    savedLanguage = localStorage.getItem(LANGUAGE_KEY);
-  } catch {
-    /* Use the configured default. */
-  }
-  setLanguage(preferredLanguage(savedLanguage, config.language), translations);
-  languageUI();
+  const translations = new TranslationStore(
+    json,
+    config.resources.editionCacheSize,
+  );
+  await initializeLanguage(translations, config.language);
   applyPageSettings(config);
   const manifest = validateTypistManifest(await json(config.typist.manifest));
   const canvas = $("#typist");
@@ -135,6 +127,7 @@ async function main() {
     ? new WallStage($(".wall-collection"), startupStage, {
         wake,
         reduced: motionPreference.matches,
+        mobileMedia: mobile.media,
         showCollectionMenu: config.theatre.collectionMenu,
       })
     : null;
@@ -283,6 +276,7 @@ async function main() {
     });
     if (record || bookmark) markTopicStart(id, record, entry?.article.id);
     mountResponse(index, entry);
+    readingView.rememberPosition();
     presentation.screen.setTopic(state.edition.topics[index]);
     state.writer.setHidden(
       !presentation.powered || document.hidden,
@@ -536,6 +530,7 @@ async function main() {
     config,
     store,
     sceneryStore,
+    translations,
     browseStates,
     viewScroll,
     json,
@@ -550,6 +545,8 @@ async function main() {
     },
     reading: {
       restoreStoryAnchor: readingView.restoreStoryAnchor,
+      leaveEdition: readingView.leaveEdition,
+      restoreArchiveFocus: readingView.restoreArchiveFocus,
       parkResponse,
       drawTopics,
       makeWriter,
@@ -628,6 +625,14 @@ async function main() {
     void showRoute({ pop: true });
   });
   listen($("#language"), "change", async (event) => {
+    if (
+      !(await changeLanguage(
+        event.target,
+        translations,
+        store.entries.find((entry) => entry.id === state.route.edition),
+      ))
+    )
+      return;
     const selectedRow = state.writer?.selectedStory
       ? document.getElementById(
           "story-" +
@@ -647,13 +652,6 @@ async function main() {
     };
     stash();
     browseStates.clear();
-    setLanguage(event.target.value, translations);
-    try {
-      localStorage.setItem(LANGUAGE_KEY, currentLanguage());
-    } catch {
-      /* Selection works without storage. */
-    }
-    languageUI();
     soundControls.refresh();
     wallStage?.renderSources();
     presentation.replaceScreen();
@@ -706,6 +704,7 @@ async function main() {
     writerView?.dispose();
     soundControls.dispose();
     navigation.dispose();
+    readingView.leaveEdition();
     playback.cancel();
     cancelAnimationFrame(selectionFrame);
     cancelAnimationFrame(layoutFrame);
@@ -717,10 +716,12 @@ async function main() {
     wallStage?.dispose();
     power?.dispose();
     scene.dispose();
+    poses.dispose();
     themeObserver.disconnect();
     geometryObserver.disconnect();
     store.dispose();
     sceneryStore.dispose();
+    translations.dispose();
     browseStates.clear();
     viewScroll.clear();
   }

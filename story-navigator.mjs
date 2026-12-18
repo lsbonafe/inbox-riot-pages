@@ -1,3 +1,4 @@
+import { mountMobileReader } from "./mobile-reader.mjs";
 import { t } from "./i18n.mjs";
 import { element } from "./reader.mjs";
 import { measureVisibleText } from "./text-selection.mjs";
@@ -24,7 +25,7 @@ export function createStoryNavigator(edition, rows, { subject, filter, jump }) {
   picker.setAttribute("aria-label", t("Jump to a story"));
   controls.append(picker);
   let visible = entries;
-  let active;
+  let active, mobile;
   const arrows = [
     ["previous-topic", "Previous story", "←", -1],
     ["next-topic", "Next story", "→", 1],
@@ -47,25 +48,27 @@ export function createStoryNavigator(edition, rows, { subject, filter, jump }) {
   ].map(({ id, label }) => {
     const button = element("button", label);
     button.type = "button";
-    button.addEventListener("click", () => {
-      if (id === subject) return;
-      applyFilter(id);
-      jump(active, { focus: false });
-    });
+    button.addEventListener("click", () => choose(id));
     chips.append(button);
-    return { id, button };
+    return { id, label, button };
   });
   picker.addEventListener("change", () =>
     jump(visible.find(({ value }) => value === picker.value)),
   );
   nav.append(chips, controls);
 
+  function choose(id) {
+    if (id === subject) return;
+    applyFilter(id);
+    jump(active, { focus: false });
+  }
   function select(entry) {
     active = entry;
     const index = visible.indexOf(entry);
     picker.value = entry.value;
     arrows[0].disabled = index <= 0;
     arrows[1].disabled = index >= visible.length - 1;
+    mobile?.update(index, visible.length, subject);
   }
   function applyFilter(id) {
     subject = id;
@@ -94,6 +97,24 @@ export function createStoryNavigator(edition, rows, { subject, filter, jump }) {
   return {
     nav,
     select,
+    setMobile(enabled) {
+      if (enabled === Boolean(mobile)) return;
+      if (!enabled) {
+        mobile.dispose();
+        mobile = undefined;
+        return;
+      }
+      mobile = mountMobileReader({
+        nav,
+        choices,
+        choose,
+        current: () => active,
+        visible: () => visible,
+        jump,
+      });
+      mobile.update(visible.indexOf(active), visible.length, subject);
+    },
+    openArchive: () => mobile?.showEditions(),
     forTopic: (index) => visible.find((entry) => entry.index === index),
     reveal(index, anchor) {
       const entry = entries.find((item) =>

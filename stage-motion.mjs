@@ -315,6 +315,10 @@ export function validateStage(config) {
       !MATERIALS[p.material] ||
       (!/^assets\/[a-z/-]+\.(png|jpg|svg)$/.test(p.src) &&
         !isArchiveArtwork(p.src)) ||
+      (p.mobileSrc !== undefined &&
+        (!isArchiveArtwork(p.src) ||
+          !isArchiveArtwork(p.mobileSrc) ||
+          !p.mobileSrc.endsWith(".webp"))) ||
       !p.credit ||
       !p.relation ||
       !Number.isInteger(p.imageWidth) ||

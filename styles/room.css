@@ -421,6 +421,9 @@ body[data-experience="theatre"] .wall-collection {
 .stage-prop-body {
   transform-origin: 50% 0;
 }
+.stage-prop picture {
+  display: contents;
+}
 .stage-prop img {
   display: block;
   width: 100%;

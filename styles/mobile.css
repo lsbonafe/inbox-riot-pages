@@ -1,0 +1,575 @@
+.edition-context .recent-name {
+  display: none;
+}
+/* A single theatre for the title and every collection. */
+@media (max-width: 720px), (max-height: 480px) {
+  /* Article scroll margins already include the masthead, stage and story bar. */
+  html:has(body[data-mobile-reader]) {
+    scroll-padding-top: 0;
+  }
+  body[data-mobile-reader] {
+    --rail: 52px;
+    --stage: clamp(130px, min(19svh, 42vw), 182px);
+    --page-margin: clamp(16px, 5.1vw, 30px);
+    --figure: min(43vw, calc(var(--stage) * 1.075));
+    --stage-inset: max(0px, (100vw - 485px) / 2);
+    --wall-left: calc(var(--stage-inset) + var(--figure) * 0.81);
+    --wall-width: min(
+      calc(100vw - var(--wall-left) - var(--stage-inset) - 7px),
+      var(--stage) * 1.56
+    );
+    --line: color-mix(in srgb, currentColor 23%, transparent);
+    --mono: "Courier New", Courier, monospace;
+  }
+  body[data-mobile-reader] .masthead {
+    height: var(--rail);
+    padding-inline: max(10px, var(--page-margin) - 4px);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  body[data-mobile-reader] .controls {
+    gap: 0;
+  }
+  body[data-mobile-reader] .language-control svg {
+    display: none;
+  }
+  body[data-mobile-reader] .language-control select {
+    width: 60px;
+    min-height: 44px;
+    font: bold 12px var(--mono);
+  }
+  body[data-mobile-reader] .about-link {
+    font-size: 13px;
+  }
+  body[data-mobile-reader] .wordmark {
+    font-size: 18px;
+  }
+  body[data-mobile-reader] .brand-row {
+    gap: 6px;
+  }
+  body[data-mobile-reader] .beta-mark {
+    position: static;
+    width: 30px;
+  }
+  body[data-mobile-reader] #room-light[data-finish="true"] {
+    clip-path: inset(var(--rail) 0 calc(100% - var(--rail) - var(--stage)) 0);
+  }
+  body[data-mobile-reader][data-experience="theatre"] #mobile-stage {
+    top: var(--rail);
+    height: var(--stage);
+  }
+  body[data-mobile-reader][data-experience="theatre"] #mobile-stage .scene {
+    width: var(--figure);
+    left: calc(var(--stage-inset) - var(--figure) * 0.085);
+    bottom: -2px;
+  }
+  body[data-mobile-reader][data-experience="theatre"]
+    #mobile-stage
+    .wall-collection {
+    top: 4px;
+    left: var(--wall-left);
+    width: var(--wall-width);
+    height: calc(var(--stage) * 0.795);
+  }
+  :where([data-mobile-reader]) #mobile-stage .plaster-fissure {
+    opacity: 0.55;
+  }
+  :where([data-mobile-reader]) #mobile-stage #puppet-threads {
+    overflow: visible;
+    mask-image: none;
+  }
+  body[data-mobile-reader] .edition-masthead {
+    position: fixed;
+    z-index: 7;
+    top: var(--rail);
+    left: var(--wall-left);
+    width: var(--wall-width);
+    padding: 9px 4px 0;
+    height: var(--stage);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition:
+      opacity 115ms,
+      transform 150ms,
+      visibility 0s 150ms;
+  }
+  body[data-mobile-reader]:has(
+      #mobile-stage .wall-collection[data-set="landing"]
+    ):has(#edition-opening:not([hidden]))
+    .edition-masthead {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 180ms;
+  }
+  :where([data-mobile-reader])
+    #mobile-stage
+    .wall-collection[data-set="landing"]
+    .plaster-fissure {
+    opacity: 0.28;
+  }
+  body[data-mobile-reader] .edition-masthead #edition-title {
+    --edition-title-size: min(6vw, calc(var(--stage) * 0.155));
+    max-width: 100%;
+    line-height: 1.26;
+    text-wrap: balance;
+    margin-top: auto;
+  }
+  body[data-mobile-reader] .edition-masthead .cutout-fastening::after {
+    width: 3.5px;
+    height: 3.5px;
+  }
+  body[data-mobile-reader] .edition-masthead .cutout-word {
+    white-space: nowrap;
+    max-inline-size: none;
+  }
+
+  :where([data-mobile-reader]) .edition-context .edition-history,
+  :where([data-mobile-reader])
+    #topic-switcher.story-switcher
+    :is(#topic-picker, .subject-chips) {
+    display: none;
+  }
+  .pocket-date,
+  .pocket-contents,
+  .pocket-sheet button {
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    font: 13px/1.35 var(--mono);
+  }
+  .pocket-date #edition-date {
+    font: inherit;
+    letter-spacing: normal;
+    margin-top: 0;
+  }
+
+  .pocket-date {
+    margin-bottom: auto;
+    flex-shrink: 0;
+    color: var(--quiet);
+    font-size: 12px;
+    gap: 3px;
+  }
+  .pocket-date:not(:disabled) time {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--line);
+  }
+  :is(.pocket-date, .pocket-bar, .pocket-contents, .pocket-sheet) svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    flex-shrink: 0;
+  }
+  body[data-mobile-reader][data-experience="theatre"] .landing .topics {
+    margin: 0 auto;
+    max-width: min(590px, 100%);
+    padding: calc(var(--stage) + var(--rail)) var(--page-margin) 48svh;
+  }
+  body[data-mobile-reader] .edition-context {
+    margin: 0 0 22px;
+    padding: 0;
+  }
+  :where([data-mobile-reader]) .edition-opening:not([hidden]) {
+    background: none;
+    padding: 0;
+    border: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    margin: 0;
+  }
+  :where([data-mobile-reader]) #edition-opening-title {
+    margin: 0;
+    font: 700 13px/1.2 var(--mono);
+    letter-spacing: 0.065em;
+  }
+  .pocket-contents {
+    font-weight: bold;
+    gap: 8px;
+    min-height: 50px;
+  }
+  :where([data-mobile-reader]) #edition-introduction {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--line);
+    padding-block: 16px 3px;
+  }
+  :where([data-mobile-reader]) #edition-introduction p {
+    font-size: 1.125rem;
+    line-height: 1.51;
+    text-wrap: pretty;
+    max-width: none;
+    overflow-wrap: anywhere;
+  }
+  :where([data-mobile-reader]) #edition-introduction p + p {
+    margin-block-start: 1em;
+  }
+  :where([data-mobile-reader]) #topic-switcher.story-switcher {
+    background: var(--paper);
+    width: auto;
+    margin-inline: calc(-1 * var(--page-margin));
+    padding: 0 max(6px, var(--page-margin) - 12px) 0 var(--page-margin);
+    border-color: var(--line);
+  }
+  :where([data-mobile-reader]) .story-jump-controls,
+  .pocket-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .pocket-bar {
+    min-width: 0;
+    flex: 1;
+    margin-right: 4px;
+  }
+  #topic-switcher .pocket-bar button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    width: auto;
+    gap: 7px;
+    font: bold 13px/1.3 var(--mono);
+    min-height: 46px;
+  }
+  #topic-switcher .pocket-bar button[hidden] {
+    display: none;
+  }
+  .ordinal {
+    font-weight: normal;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--quiet);
+    word-spacing: -3px;
+  }
+  #topic-switcher .pocket-bar .pocket-filter {
+    min-width: 44px;
+    flex: 0 1 auto;
+    margin-inline: auto;
+    padding-inline: 6px;
+    font-weight: 400;
+  }
+  #topic-switcher .pocket-bar .pocket-clear {
+    width: 44px;
+    justify-content: center;
+  }
+  .filter-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .pocket-bar:has(.pocket-clear:not([hidden])) .pocket-filter svg {
+    display: none;
+  }
+  #topic-switcher.single-match :is(#next-topic, #previous-topic) {
+    display: none;
+  }
+  #topic-switcher .pocket-bar:has(.pocket-clear:not([hidden])) .pocket-filter {
+    margin: 0 0 0 auto;
+    padding: 0 0 0 8px;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  #topic-switcher.single-match .pocket-bar {
+    margin: 0;
+  }
+  #topic-switcher.single-match .pocket-filter .filter-name {
+    white-space: normal;
+    line-height: 1.2;
+  }
+  :where([data-mobile-reader])
+    #topic-switcher
+    :is(#next-topic, #previous-topic) {
+    font-size: 25px;
+  }
+  body[data-mobile-reader][data-experience="theatre"] .topics .topic.encounter {
+    padding: 22px 0 36px;
+    border-color: var(--line);
+    margin: 0;
+  }
+  body[data-mobile-reader][data-experience="theatre"]
+    .continuous-stories
+    .article-story {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.0625rem;
+    line-height: 1.58;
+    overflow-wrap: anywhere;
+  }
+  body[data-mobile-reader][data-experience="theatre"]
+    .continuous-stories
+    .article-story[hidden] {
+    display: none;
+  }
+  body[data-mobile-reader][data-experience="theatre"]
+    .continuous-stories
+    .encounter-title {
+    font-size: clamp(1.55rem, 7.15vw, 2.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+  }
+  :where([data-mobile-reader]) .story-subjects {
+    order: -1;
+    color: var(--accent);
+    margin: 0 0 0.58rem;
+    font: bold 0.75rem/1.4 var(--mono);
+    letter-spacing: 0.025em;
+  }
+  :where([data-mobile-reader])
+    .continuous-stories
+    .article-story
+    > .continuous-lead {
+    font-size: 1.145rem;
+    line-height: 1.42;
+    margin: 0.85rem 0 1.1rem;
+    padding-bottom: 1.05rem;
+  }
+  :where([data-mobile-reader])
+    .continuous-stories
+    .article-story
+    > p:not(.continuous-lead) {
+    margin: 0 0 1.05em;
+  }
+  :where([data-mobile-reader]) .continuous-stories .story-sources {
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+  :where([data-mobile-reader]) .story-sources a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  body[data-mobile-reader][data-experience="theatre"] .encounter a {
+    scroll-margin-top: var(--article-clearance);
+  }
+  .pocket-sheet {
+    border: none;
+    padding: 0;
+    width: min(100%, 560px);
+    max-width: 100%;
+    margin: auto auto 0;
+    max-height: 90dvh;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .pocket-sheet::backdrop {
+    background: rgb(18 15 13 / 0.54);
+  }
+  html:has(.pocket-sheet[open]) {
+    overflow: hidden;
+  }
+  .sheet-page {
+    max-height: 86dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 var(--page-margin) max(20px, env(safe-area-inset-bottom));
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    border-bottom: 1px solid;
+    padding-block: 6px;
+  }
+  .sheet-head h2 {
+    margin: 0;
+    font: bold 15px var(--mono);
+  }
+  .sheet-close {
+    min-width: 44px;
+    margin-right: -11px;
+  }
+  .sheet-head .sheet-close svg {
+    width: 22px;
+    height: 22px;
+  }
+  .pocket-sheet .sheet-story {
+    display: flex;
+    width: 100%;
+    justify-content: start;
+    gap: 15px;
+    border-bottom: 1px solid var(--line);
+    font:
+      1.18rem/1.25 Georgia,
+      serif;
+    text-align: left;
+    padding: 14px 0;
+    align-items: baseline;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  .story-number {
+    font: 13px var(--mono);
+    color: var(--muted);
+  }
+  .sheet-story[aria-current] .story-number {
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .sheet-index .sheet-cover,
+  .sheet-index .sheet-reset {
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-right: 1em;
+  }
+  .sheet-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 18px 0;
+  }
+  .sheet-filters .sheet-chip {
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-size: 14px;
+    padding: 0 14px;
+    overflow-wrap: anywhere;
+  }
+  .sheet-chip[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: bold;
+  }
+  .pocket-sheet button:active {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .sheet-editions .edition-history {
+    display: block;
+  }
+  .sheet-editions .edition-history :is(p, summary, a) {
+    font-size: 14px;
+  }
+  .sheet-editions #edition-days {
+    display: block;
+  }
+  .sheet-editions #edition-days .edition-day {
+    display: grid;
+    grid-template-columns: 6.7em 1fr;
+    gap: 8px;
+    text-decoration: none;
+    white-space: normal;
+    align-items: baseline;
+    width: 100%;
+    padding-block: 12px;
+  }
+  .sheet-editions .edition-day time {
+    font: 13px var(--mono);
+    color: var(--accent);
+  }
+  .sheet-editions .recent-name {
+    font:
+      1.08rem/1.26 Georgia,
+      serif;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line);
+  }
+  .sheet-editions #edition-archive {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 369px) {
+  body[data-mobile-reader] .masthead {
+    padding-inline: 9px;
+    gap: 0;
+  }
+  body[data-mobile-reader] .wordmark {
+    font-size: 15px;
+  }
+  body[data-mobile-reader] .beta-mark {
+    width: 22px;
+    transform: translateY(-3px);
+  }
+  body[data-mobile-reader] .language-control select {
+    width: 51px;
+    padding-inline: 0;
+    font-size: 11px;
+  }
+  body[data-mobile-reader] .brand-row {
+    gap: 3px;
+  }
+  #topic-switcher .pocket-bar button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  #topic-switcher .pocket-filter svg {
+    display: none;
+  }
+  #topic-switcher .pocket-bar:has(.pocket-clear:not([hidden])) .pocket-index {
+    font-size: 0;
+    gap: 1px;
+  }
+  .pocket-date {
+    font-size: 11px;
+  }
+}
+@media (max-height: 480px) and (min-width: 540px) {
+  body[data-mobile-reader] {
+    --side: min(40vw, 345px);
+    --stage: 0px;
+    --wall-width: min(calc(var(--side) - 12px), 61svh);
+    --wall-left: calc((var(--side) - var(--wall-width)) / 2);
+    --figure: min(49svh, var(--side) * 0.77);
+    --rail: 48px;
+    --page-margin: 18px;
+  }
+  body[data-mobile-reader][data-experience="theatre"] #mobile-stage {
+    width: var(--side);
+    overflow: visible;
+  }
+  body[data-mobile-reader] #room-light[data-finish="true"] {
+    clip-path: inset(var(--rail) calc(100% - var(--side)) 0 0);
+  }
+  body[data-mobile-reader][data-experience="theatre"] #mobile-stage .scene {
+    bottom: calc(var(--rail) - 100svh + 10px);
+    left: calc((var(--side) - var(--figure)) / 2);
+  }
+  body[data-mobile-reader][data-experience="theatre"]
+    #mobile-stage
+    .wall-collection {
+    height: 33svh;
+  }
+  body[data-mobile-reader] .edition-masthead {
+    height: 40svh;
+  }
+  body[data-mobile-reader] .edition-masthead #edition-title {
+    --edition-title-size: min(4vw, 6.2svh);
+  }
+  body[data-mobile-reader][data-experience="theatre"] .landing .topics {
+    margin-left: var(--side);
+    max-width: none;
+    width: calc(100% - var(--side));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-mobile-reader] .edition-masthead {
+    transition: none;
+  }
+}

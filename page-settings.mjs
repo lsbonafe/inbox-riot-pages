@@ -1,4 +1,10 @@
-import { currentLanguage, t } from "./i18n.mjs";
+import {
+  currentLanguage,
+  t,
+  preferredLanguage,
+  LANGUAGE_KEY,
+  setLanguage,
+} from "./i18n.mjs";
 
 export function watchRoomTheme(finish, redraw) {
   const root = document.documentElement;
@@ -8,6 +14,42 @@ export function watchRoomTheme(finish, redraw) {
   });
   observer.observe(root, { attributeFilter: ["data-theme"] });
   return observer;
+}
+
+export async function initializeLanguage(translations, fallback) {
+  let language;
+  try {
+    language = localStorage.getItem(LANGUAGE_KEY);
+  } catch {
+    // Use the configured default.
+  }
+  language = preferredLanguage(language, fallback);
+  try {
+    setLanguage(language, await translations.load(language));
+  } catch {
+    setLanguage("en");
+  }
+  languageUI();
+}
+
+export async function changeLanguage(select, translations, entry) {
+  const language = select.value;
+  let copy;
+  try {
+    copy = await translations.load(language, entry);
+  } catch {
+    if (select.value === language) select.value = currentLanguage();
+    return false;
+  }
+  if (select.value !== language) return false;
+  setLanguage(language, copy);
+  try {
+    localStorage.setItem(LANGUAGE_KEY, currentLanguage());
+  } catch {
+    // Selection works without storage.
+  }
+  languageUI();
+  return true;
 }
 
 export function languageUI() {

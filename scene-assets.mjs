@@ -1,3 +1,4 @@
+import { TypingBitmaps } from "./typing-bitmaps.mjs";
 import { choosePose } from "./controller.mjs";
 
 function loadImage(src) {
@@ -73,8 +74,24 @@ export async function createBrowsePoses(
   const startUnplugged = picked.kind === "rest";
   let current = startUnplugged ? choosePose(manifest) : picked;
   const assets = await loadSceneAssets(config, manifest, fetchJSON, current);
+  const bitmaps = new TypingBitmaps();
+  let disposed = false;
+  const prepareFrames = (loaded) => {
+    const phone = matchMedia(
+      `(max-width: ${config.layout.mobileBreakpoint}px)`,
+    ).matches;
+    bitmaps.prepare(
+      loaded,
+      manifest.size * (phone ? 1 : (manifest.artworkScale ?? 1)),
+    );
+  };
+  prepareFrames(assets.frames.get(current.id));
   return {
     ...assets,
+    dispose() {
+      disposed = true;
+      bitmaps.clear();
+    },
     startUnplugged,
     get current() {
       return current;
@@ -89,9 +106,10 @@ export async function createBrowsePoses(
       return () => {
         const unplug = nextPick !== picked && nextPick.kind === "rest";
         picked = nextPick;
-        if (current !== next) {
+        if (!disposed && current !== next) {
           current = next;
           onChange(assets.useBrowsePose(next, loaded));
+          prepareFrames(loaded);
         }
         return { pose: next, unplug };
       };
@@ -100,7 +118,7 @@ export async function createBrowsePoses(
       if (!isBrowsing()) return;
       void this.prepare(true)
         .then((activate) => {
-          if (isBrowsing()) {
+          if (!disposed && isBrowsing()) {
             const { pose, unplug } = activate();
             setPose(pose, unplug);
           }

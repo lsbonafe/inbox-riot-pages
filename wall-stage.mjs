@@ -9,9 +9,10 @@ export class WallStage {
   constructor(
     host,
     config,
-    { wake, reduced = false, showCollectionMenu = true } = {},
+    { wake, reduced = false, showCollectionMenu = true, mobileMedia } = {},
   ) {
     this.host = host;
+    this.mobileMedia = mobileMedia;
     this.config = validateStage(config);
     this.configureHost(config);
     this.wake = wake;
@@ -90,7 +91,7 @@ export class WallStage {
     const body = document.createElement("div");
     body.className = "stage-prop-body";
     const img = document.createElement("img");
-    img.src = p.src;
+    img.decoding = "async";
     img.width = p.imageWidth;
     img.height = p.imageHeight;
     img.alt = "";
@@ -103,7 +104,17 @@ export class WallStage {
       },
       { once: true },
     );
-    body.append(img);
+    if (p.mobileSrc && this.mobileMedia) {
+      const picture = document.createElement("picture");
+      const source = document.createElement("source");
+      source.media = this.mobileMedia;
+      source.type = "image/webp";
+      source.srcset = p.mobileSrc;
+      picture.append(source, img);
+      body.append(picture);
+      img.addEventListener("error", () => source.remove(), { once: true });
+    } else body.append(img);
+    img.src = p.src;
     const hitArea = document.createElement("span");
     hitArea.className = "stage-hit-area";
     hitArea.setAttribute("aria-hidden", "true");

@@ -26,12 +26,13 @@ export class FloorReflection {
     ctx.translate(0, height);
     ctx.scale(1, -1);
     ctx.filter = "blur(2.4px)";
-    const scale = image.naturalWidth / 724;
+    const width = image.naturalWidth ?? image.width;
+    const scale = width / 724;
     ctx.drawImage(
       image,
       0,
       (edge - 52) * scale,
-      image.naturalWidth,
+      width,
       52 * scale,
       0,
       0,

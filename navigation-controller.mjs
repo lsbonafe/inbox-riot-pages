@@ -4,7 +4,7 @@ import {
   routeKey,
   validateAbout,
 } from "./content.mjs";
-import { t, localizeContent } from "./i18n.mjs";
+import { t, localizeContent, currentLanguage, setLanguage } from "./i18n.mjs";
 import {
   element,
   renderReader,
@@ -24,6 +24,7 @@ export function createNavigation({
   config,
   store,
   sceneryStore,
+  translations,
   browseStates,
   viewScroll,
   json,
@@ -106,6 +107,7 @@ export function createNavigation({
       pop || languageChange ? history.state?.editionArchive : null;
     state.navigating = true;
     editionIndex?.close();
+    reading.leaveEdition();
     cancelPlayback();
     if (wallStage) {
       wallStage.setVisible(false);
@@ -133,11 +135,15 @@ export function createNavigation({
         throw Error("This address does not identify an available page.");
       const selected = await store.select(state.route.edition);
       if (!selected || token !== transition) return;
-      const scenery = await sceneryStore.load(
-        store.entries.find((entry) => entry.id === selected.edition.id),
-        selected,
+      const entry = store.entries.find(
+        (item) => item.id === selected.edition.id,
       );
+      const [scenery, copy] = await Promise.all([
+        sceneryStore.load(entry, selected),
+        translations.load(currentLanguage(), entry),
+      ]);
       if (token !== transition) return;
+      setLanguage(currentLanguage(), copy);
       if (state.route.view !== "about") wallStage?.setEdition(scenery);
       state.edition = localizeContent(selected);
       getScreen().setTopics(state.edition.topics);
@@ -342,7 +348,7 @@ export function createNavigation({
       ) {
         editionIndex.restore(archiveBookmark);
       } else if (archiveFocus) {
-        archiveFocus.focus({ preventScroll: true });
+        reading.restoreArchiveFocus(archiveFocus);
       } else if (
         editionStart ||
         (pop && history.state?.editionStart && !saved)
@@ -393,7 +399,8 @@ export function createNavigation({
     const fromBrowse =
       state.route.view === "browse" ? state.route.edition : null;
     const editionStart = Boolean(
-      editionIndex && source?.closest(".edition-dateline"),
+      (editionIndex && source?.closest(".edition-dateline")) ||
+      source?.closest(".sheet-editions"),
     );
     stash(true, source);
     history[replace ? "replaceState" : "pushState"](

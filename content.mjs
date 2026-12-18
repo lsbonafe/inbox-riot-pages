@@ -1,3 +1,4 @@
+import { editionLocalePath } from "./edition-locale.mjs";
 import { BoundedMap } from "./bounded-map.mjs";
 import { validatePreview } from "./encounter-model.mjs";
 import { validateConfig } from "./controller.mjs";
@@ -35,6 +36,8 @@ export function validateCatalogue(data) {
       typeof edition.fictional !== "boolean" ||
       !Number.isInteger(edition.topicCount) ||
       edition.topicCount < 1 ||
+      (edition.ptBR !== undefined &&
+        edition.ptBR !== editionLocalePath(edition.id)) ||
       edition.file !== `editions/${edition.id}.json`
     )
       throw Error("Invalid catalogue entry.");
