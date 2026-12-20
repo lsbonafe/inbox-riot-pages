@@ -4,6 +4,6 @@ Three original generated artworks illustrating Inbox Riot’s physical-collage d
 
 Inspect and attach the actual PNGs as style inputs to an image generator. Transfer the medium and compositional principles; create fresh artwork for each new album rather than reusing these images as its cover. Keep titles in HTML.
 
-[manifest.json](manifest.json) records each file’s SHA-256 and visual notes. A private instance can select these references through its own pack and direct download URLs. Verify downloaded bytes against that instance’s approved hashes before attaching them. A filename or URL in prompt text does not attach an image.
+[manifest.json](manifest.json) records each file’s SHA-256 and visual notes. Verify downloaded files against those hashes before attaching them.
 
-These files follow the repository’s [MIT license](../../LICENSE). This directory contains artwork and style notes only, without private instance configuration, email content or credentials.
+These files follow the repository’s [MIT license](../../LICENSE).

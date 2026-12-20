@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="984" viewBox="0 0 820 984" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="title">Inbox Riot architecture</title>
+  <desc id="desc">A scheduled task opens a private GitHub issue. GitHub Actions samples labeled Gmail threads through MCP. AI drafts bilingual stories, searches the web and selects artwork. Node.js checks the copy, translations and images against the archive. The publisher pushes the static site to the public gh-pages branch. After verifying the live edition and artwork against the saved hashes, the workflow labels the messages it used in Gmail and saves the search start for next time.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#334155"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .ttl{font-size:19px;font-weight:700;fill:#0F172A}
+      .sub{font-size:12.5px;fill:#475569}
+      .zl{font-size:11px;font-weight:700;letter-spacing:1.2px}
+      .cg{fill:#B45309}
+      .cp{fill:#1E40AF}
+      .cu{fill:#166534}
+      .zs{font-size:11.5px;fill:#475569}
+      .zn{font-size:12px;font-weight:700;fill:#1E293B}
+      .h{font-size:15px;font-weight:700;fill:#0F172A}
+      .mh{font-size:13px;font-weight:700}
+      .b{font-size:13.5px;fill:#334155}
+      .aih{font-size:15px;font-weight:700;fill:#4C1D95}
+      .m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
+      .tm{font-size:12px;fill:#6D28D9}
+      .al{font-size:12px;fill:#1E293B}
+      .am{font-size:12px;fill:#64748B}
+      .lg{font-size:12px;fill:#475569}
+      .box{fill:#FFFFFF;stroke:#475569;stroke-width:1.25}
+      .ai{fill:#F7F4FF;stroke:#A78BFA;stroke-width:1.1}
+      .zg{fill:#FFF8F1;stroke:#F0B27A;stroke-width:1.25;stroke-dasharray:6 4}
+      .zp{fill:#F3F6FC;stroke:#9DB0D3;stroke-width:1.25;stroke-dasharray:6 4}
+      .zu{fill:#F0FAF3;stroke:#8FCFA5;stroke-width:1.25;stroke-dasharray:6 4}
+      .zk{fill:#F8FAFC;stroke:#94A3B8;stroke-width:1.25;stroke-dasharray:6 4}
+      .f{fill:none;stroke:#334155;stroke-width:1.5}
+      .s{fill:none;stroke:#64748B;stroke-width:1.5;stroke-dasharray:5 4}
+      .dot{fill:#475569}
+    </style>
+  </defs>
+
+  <rect width="820" height="984" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="14" y="32" class="ttl">Inbox Riot — architecture</text>
+  <text x="14" y="54" class="sub">A scheduled task opens a private GitHub issue. GitHub Actions takes it from there.</text>
+
+  <!-- Zones -->
+  <rect x="12" y="72" width="796" height="106" rx="10" class="zg"/>
+  <rect x="12" y="232" width="796" height="494" rx="10" class="zp"/>
+  <rect x="12" y="780" width="796" height="110" rx="10" class="zu"/>
+
+  <text x="32" y="93"><tspan class="zl cg">GMAIL</tspan><tspan class="zs" dx="8">private mailbox</tspan></text>
+  <text x="32" y="254"><tspan class="zl cp">PRIVATE REPO</tspan><tspan class="m zn" dx="8">inbox-riot</tspan></text>
+  <text x="32" y="271" class="zs">GitHub Actions · Node.js 22</text>
+  <text x="32" y="802"><tspan class="zl cu">PUBLIC</tspan><tspan class="zs" dx="8">on GitHub</tspan></text>
+
+  <!-- Gmail -->
+  <rect x="32" y="104" width="340" height="58" rx="6" class="box"/>
+  <text x="48" y="126" class="h">Mail sorted by topic</text>
+  <text x="48" y="147" class="b">A separate AI routine labels incoming mail</text>
+
+  <rect x="460" y="104" width="288" height="58" rx="6" class="box"/>
+  <text x="476" y="126" class="h">“Inbox Riot” label</text>
+  <text x="476" y="147" class="b">Marks only mail used in a live edition</text>
+
+  <!-- 1. Draft the edition -->
+  <rect x="32" y="288" width="340" height="279" rx="6" class="box"/>
+  <text x="48" y="311" class="h">1. Draft the edition</text>
+  <text x="48" y="333" class="b">Samples up to 15 threads across topics</text>
+  <text x="48" y="351" class="b">since the last search began</text>
+  <text x="48" y="369" class="b">Removes addresses, IDs and private links</text>
+
+  <rect x="48" y="385" width="308" height="110" rx="5" class="ai"/>
+  <text x="62" y="407" class="aih">Editorial AI</text>
+  <text x="342" y="407" class="m tm" text-anchor="end">Codex CLI</text>
+  <text x="62" y="428" class="b">Writes 4–5 stories and an editor’s note</text>
+  <text x="62" y="446" class="b">in English and Brazilian Portuguese</text>
+  <text x="62" y="464" class="b">Searches the web for relevant artwork</text>
+  <text x="62" y="482" class="b">Selects images and returns JSON</text>
+
+  <text x="48" y="517" class="b">Checks both languages and image credits</text>
+  <text x="48" y="535" class="b">Rejects art used in earlier editions</text>
+  <text x="48" y="553" class="b">Saves the validated draft as a private artifact</text>
+
+  <!-- 2. Publish the site -->
+  <rect x="32" y="611" width="340" height="95" rx="6" class="box"/>
+  <text x="48" y="634" class="h">2. Publish the site</text>
+  <text x="48" y="656" class="b">Builds the reader with the new edition</text>
+  <text x="48" y="674" class="b">Preserves the archive and checks its size</text>
+  <text x="48" y="692" class="b">Pushes the static site to <tspan class="m">gh-pages</tspan></text>
+
+  <!-- GitHub App -->
+  <rect x="460" y="288" width="288" height="56" rx="6" class="box"/>
+  <text x="476" y="311" class="h">GitHub App</text>
+  <text x="476" y="332" class="b">Grants access to update secrets</text>
+
+  <!-- GitHub environment secrets -->
+  <rect x="460" y="380" width="288" height="136" rx="6" class="box"/>
+  <text x="476" y="403" class="h">Protected environment secrets</text>
+  <text x="476" y="425" class="b">Release checkpoint</text>
+  <circle cx="481" cy="439" r="2" class="dot"/>
+  <text x="490" y="443" class="b">search start</text>
+  <circle cx="481" cy="457" r="2" class="dot"/>
+  <text x="490" y="461" class="b">used Gmail message IDs</text>
+  <circle cx="481" cy="475" r="2" class="dot"/>
+  <text x="490" y="479" class="b">expected SHA-256 hashes</text>
+  <text x="476" y="503" class="b">Session credentials</text>
+
+  <!-- 3. Verify the live edition -->
+  <rect x="460" y="571" width="288" height="135" rx="6" class="box"/>
+  <text x="476" y="594" class="h">3. Verify the live edition</text>
+  <text x="476" y="616" class="b">Checks the live edition and artwork list</text>
+  <text x="476" y="634" class="b">against the draft’s SHA-256 hashes</text>
+  <text x="476" y="652" class="b">If they match, labels only the messages</text>
+  <text x="476" y="670" class="b">used in the edition</text>
+  <text x="476" y="688" class="b">Saves the search start for next time</text>
+
+  <!-- Public repo and Pages -->
+  <rect x="32" y="814" width="340" height="56" rx="6" class="box"/>
+  <text x="48" y="837" class="h">Public repo  <tspan class="m mh">inbox-riot-pages</tspan></text>
+  <text x="48" y="858" class="b"><tspan class="m">gh-pages</tspan> branch holds only the built site</text>
+
+  <rect x="460" y="814" width="288" height="56" rx="6" class="box"/>
+  <text x="476" y="837" class="h">GitHub Pages</text>
+  <text x="476" y="858" class="b">Serves the reader, editions and artwork</text>
+
+  <!-- Readers -->
+  <rect x="524" y="928" width="160" height="34" rx="17" class="box"/>
+  <text x="604" y="950" class="b" text-anchor="middle">Readers’ browsers</text>
+
+  <!-- Data flow -->
+  <path class="f" d="M280 162 V288" marker-end="url(#ah)"/>
+  <path class="f" d="M280 567 V611" marker-end="url(#ah)"/>
+  <path class="f" d="M280 706 V814" marker-end="url(#ah)"/>
+  <path class="f" d="M372 849 H460" marker-end="url(#ah)"/>
+  <path class="f" d="M604 870 V928" marker-end="url(#ah)"/>
+  <path class="f" d="M604 814 V706" marker-end="url(#ah)"/>
+  <path class="f" d="M748 661 H768 V133 H748" marker-end="url(#ah)"/>
+
+  <!-- Saved state -->
+  <path class="s" d="M604 344 V380" marker-end="url(#ahs)"/>
+  <path class="s" d="M460 404 H372" marker-end="url(#ahs)"/>
+  <path class="s" d="M372 501 H460" marker-end="url(#ahs)"/>
+  <path class="s" d="M584 516 V571" marker-end="url(#ahs)"/>
+  <path class="s" d="M626 571 V516" marker-end="url(#ahs)"/>
+
+  <!-- Arrow labels -->
+  <text x="290" y="201" class="al">eligible threads</text>
+  <text x="290" y="216" class="m am">Gmail connector · MCP</text>
+
+  <text x="758" y="201" class="al" text-anchor="end">apply label</text>
+  <text x="758" y="216" class="m am" text-anchor="end">Gmail connector · MCP</text>
+
+  <text x="416" y="395" class="al" text-anchor="middle">search start</text>
+  <text x="416" y="492" class="al" text-anchor="middle">checkpoint</text>
+
+  <text x="614" y="366" class="al">write permission</text>
+
+  <text x="574" y="539" class="al" text-anchor="end">expected hashes</text>
+  <text x="574" y="554" class="al" text-anchor="end">used Gmail IDs</text>
+  <text x="636" y="547" class="al">next search start</text>
+
+  <text x="270" y="594" class="al" text-anchor="end">draft artifact</text>
+
+  <text x="290" y="748" class="al">public output only</text>
+  <text x="290" y="763" class="m am">git push over SSH</text>
+
+  <text x="614" y="748" class="al">live edition + art manifest</text>
+  <text x="614" y="763" class="m am">HTTPS</text>
+
+  <text x="416" y="839" class="al" text-anchor="middle">site files</text>
+
+  <text x="614" y="912" class="m am">HTTPS</text>
+
+  <!-- Legend -->
+  <path class="f" d="M32 917 H70" marker-end="url(#ah)"/>
+  <text x="80" y="921" class="lg">Data flow</text>
+  <path class="s" d="M32 941 H70" marker-end="url(#ahs)"/>
+  <text x="80" y="945" class="lg">Saved state and permissions</text>
+  <rect x="32" y="955" width="38" height="14" rx="4" class="zk"/>
+  <text x="80" y="966" class="lg">Trust boundary</text>
+</svg>

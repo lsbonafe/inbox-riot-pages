@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="1850" viewBox="0 0 400 1480" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="title">Inbox Riot architecture</title>
+  <desc id="desc">A scheduled task opens a private GitHub issue. GitHub Actions samples labeled Gmail threads through MCP. AI drafts bilingual stories, searches the web and selects artwork. Node.js checks the copy, translations and images against the archive. The publisher pushes the static site to the public gh-pages branch. After verifying the live edition and artwork against the saved hashes, the workflow labels the messages it used in Gmail and saves the search start for next time.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#334155"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .ttl{font-size:19px;font-weight:700;fill:#0F172A}
+      .sub{font-size:12.5px;fill:#475569}
+      .zl{font-size:11px;font-weight:700;letter-spacing:1.2px}
+      .cg{fill:#B45309}
+      .cp{fill:#1E40AF}
+      .cu{fill:#166534}
+      .zs{font-size:13px;fill:#475569}
+      .zn{font-size:12px;font-weight:700;fill:#1E293B}
+      .h{font-size:15px;font-weight:700;fill:#0F172A}
+      .mh{font-size:13px;font-weight:700}
+      .b{font-size:14px;fill:#334155}
+      .aih{font-size:15px;font-weight:700;fill:#4C1D95}
+      .m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
+      .tm{font-size:12px;fill:#6D28D9}
+      .al{font-size:13px;fill:#1E293B}
+      .am{font-size:12px;fill:#64748B}
+      .lg{font-size:12px;fill:#475569}
+      .box{fill:#FFFFFF;stroke:#475569;stroke-width:1.25}
+      .ai{fill:#F7F4FF;stroke:#A78BFA;stroke-width:1.1}
+      .zg{fill:#FFF8F1;stroke:#F0B27A;stroke-width:1.25;stroke-dasharray:6 4}
+      .zp{fill:#F3F6FC;stroke:#9DB0D3;stroke-width:1.25;stroke-dasharray:6 4}
+      .zu{fill:#F0FAF3;stroke:#8FCFA5;stroke-width:1.25;stroke-dasharray:6 4}
+      .zk{fill:#F8FAFC;stroke:#94A3B8;stroke-width:1.25;stroke-dasharray:6 4}
+      .f{fill:none;stroke:#334155;stroke-width:1.5}
+      .s{fill:none;stroke:#64748B;stroke-width:1.5;stroke-dasharray:5 4}
+      .dot{fill:#475569}
+    </style>
+  </defs>
+
+  <rect width="400" height="1480" fill="#FFFFFF"/>
+
+  <text x="16" y="30" class="ttl">Inbox Riot — architecture</text>
+  <text x="16" y="51" class="zs">A scheduled task opens a private GitHub issue.</text>
+  <text x="16" y="69" class="zs">GitHub Actions takes it from there.</text>
+  <g transform="translate(0 40)">
+    <rect x="8" y="48" width="384" height="123" rx="10" class="zg"/>
+    <rect x="8" y="222" width="384" height="884" rx="10" class="zp"/>
+    <rect x="8" y="1155" width="384" height="212" rx="10" class="zu"/>
+    <text x="32" y="70"><tspan class="zl cg">GMAIL</tspan><tspan class="zs" dx="8">private mailbox</tspan></text>
+    <rect x="32" y="82" width="340" height="74" rx="6" class="box"/>
+    <text x="48" y="103" class="h">Mail sorted by topic</text>
+    <text x="48" y="124" class="b">A separate AI routine labels incoming mail</text>
+    <text x="48" y="143" class="b">“Inbox Riot” marks published sources</text>
+    <path class="f" d="M288 156V288" marker-end="url(#ah)"/>
+    <text x="278" y="192" class="al" text-anchor="end">eligible threads</text>
+    <text x="278" y="208" class="m am" text-anchor="end">Gmail connector · MCP</text>
+
+    <text x="32" y="246"><tspan class="zl cp">PRIVATE REPO</tspan><tspan class="m zn" dx="8">inbox-riot</tspan></text>
+    <text x="32" y="266" class="zs">GitHub Actions · Node.js 22</text>
+    <!-- 1. Draft the edition -->
+    <rect x="32" y="288" width="340" height="279" rx="6" class="box"/>
+    <text x="48" y="311" class="h">1. Draft the edition</text>
+    <text x="48" y="333" class="b">Samples up to 15 threads across topics</text>
+    <text x="48" y="351" class="b">since the last search began</text>
+    <text x="48" y="369" class="b">Removes addresses, IDs and private links</text>
+
+    <rect x="48" y="385" width="308" height="110" rx="5" class="ai"/>
+    <text x="62" y="407" class="aih">Editorial AI</text>
+    <text x="342" y="407" class="m tm" text-anchor="end">Codex CLI</text>
+    <text x="62" y="428" class="b">Writes 4–5 stories and an editor’s note</text>
+    <text x="62" y="446" class="b">in English and Brazilian Portuguese</text>
+    <text x="62" y="464" class="b">Searches the web for relevant artwork</text>
+    <text x="62" y="482" class="b">Selects images and returns JSON</text>
+
+    <text x="48" y="517" class="b">Checks both languages and image credits</text>
+    <text x="48" y="535" class="b">Rejects art used in earlier editions</text>
+    <text x="48" y="553" class="b">Saves the validated draft as a private artifact</text>
+
+    <path class="s" d="M112 624V567" marker-end="url(#ahs)"/>
+    <text x="122" y="599" class="al">search start</text>
+    <path class="s" d="M264 567V624" marker-end="url(#ahs)"/>
+    <text x="274" y="599" class="al">checkpoint</text>
+
+    <rect class="box" x="32" y="624" width="340" height="126" rx="6"/>
+    <text x="48" y="648" class="h">GitHub environment secrets</text>
+    <text x="48" y="671" class="b">A GitHub App lets the workflow save</text>
+    <text x="48" y="690" class="b">session credentials and a checkpoint</text>
+    <text x="48" y="715" class="b">The checkpoint holds the search start,</text>
+    <text x="48" y="734" class="b">used message IDs and SHA-256 hashes</text>
+    <path class="f" d="M372 548H382V842H372" marker-end="url(#ah)"/>
+    <text x="372" y="785" class="al" text-anchor="end">draft artifact</text>
+
+    <!-- 2. Publish the site -->
+    <rect x="32" y="805" width="340" height="95" rx="6" class="box"/>
+    <text x="48" y="828" class="h">2. Publish the site</text>
+    <text x="48" y="850" class="b">Builds the reader with the new edition</text>
+    <text x="48" y="868" class="b">Preserves the archive and checks its size</text>
+    <text x="48" y="886" class="b">Pushes the static site to <tspan class="m">gh-pages</tspan></text>
+    <path class="f" d="M372 882H382V1221H372" marker-end="url(#ah)"/>
+    <text class="m am" x="372" y="1137" text-anchor="end">git push over SSH</text>
+
+    <!-- 3. Verify the live edition -->
+    <rect x="32" y="949" width="340" height="135" rx="6" class="box"/>
+    <text x="48" y="972" class="h">3. Verify the live edition</text>
+    <text x="48" y="994" class="b">Checks the live edition and artwork list</text>
+    <text x="48" y="1012" class="b">against the draft’s SHA-256 hashes</text>
+    <text x="48" y="1030" class="b">If they match, labels only the messages</text>
+    <text x="48" y="1048" class="b">used in the edition (Gmail via MCP)</text>
+    <text x="48" y="1066" class="b">Saves the search start for next time</text>
+    <path class="s" d="M112 750V775H26V923H112V949" marker-end="url(#ahs)"/>
+    <text x="122" y="927" class="al">IDs and hashes</text>
+    <path class="f" d="M32 1042H16V138H32" marker-end="url(#ah)"/>
+    <text x="32" y="1137" class="al">live files via HTTPS</text>
+
+    <text x="32" y="1177"><tspan class="zl cu">PUBLIC</tspan><tspan class="zs" dx="8">on GitHub</tspan></text>
+    <rect x="32" y="1191" width="340" height="60" rx="6" class="box"/>
+    <text x="48" y="1215" class="h">Public repo <tspan class="m mh">inbox-riot-pages</tspan></text>
+    <text x="48" y="1237" class="b"><tspan class="m">gh-pages</tspan> branch holds only the built site</text>
+    <path class="f" d="M202 1251V1291" marker-end="url(#ah)"/>
+    <text x="212" y="1276" class="al">site files</text>
+    <rect x="32" y="1291" width="340" height="60" rx="6" class="box"/>
+    <text x="48" y="1315" class="h">GitHub Pages</text>
+    <text x="48" y="1337" class="b">Serves the reader, editions and artwork</text>
+    <path class="f" d="M32 1318H16V1072H32" marker-end="url(#ah)"/>
+    <path class="f" d="M202 1351V1399" marker-end="url(#ah)"/>
+    <text x="212" y="1388" class="m am">HTTPS</text>
+    <rect x="122" y="1399" width="160" height="32" rx="16" class="box"/>
+    <text x="202" y="1420" class="b" text-anchor="middle">Readers’ browsers</text>
+  </g>
+</svg>
