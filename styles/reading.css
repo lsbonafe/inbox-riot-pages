@@ -1139,6 +1139,9 @@ html:has(.edition-index[open]) {
   .edition-dateline {
     margin-bottom: 26px;
   }
+  html:has(.edition-index[open]) {
+    scrollbar-gutter: auto;
+  }
   .edition-index {
     inset: 0;
     width: 100%;

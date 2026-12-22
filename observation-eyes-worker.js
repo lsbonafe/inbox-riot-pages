@@ -1,5 +1,15 @@
 /* global importScripts, Vision */
 // A dedicated classic worker permits MediaPipe's local WASM loader.
+const fetchAsset = self.fetch.bind(self);
+self.fetch = (input, init) => {
+  const url = new URL(input instanceof Request ? input.url : input, self.location.href);
+  if (url.origin === self.location.origin)
+    return fetchAsset(input, { ...init, redirect: "error" });
+  if (url.origin === "https://odml.pa.googleapis.com" && url.pathname === "/v1/log")
+    return Promise.resolve(new Response(null, { status: 204 }));
+  return Promise.reject(new TypeError("Inference assets must be same-origin."));
+};
+
 let detector;
 self.onmessage = async ({data}) => {
   try {
